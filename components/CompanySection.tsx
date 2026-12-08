@@ -19,7 +19,7 @@ export default function CompanySection() {
           >
             <div className="inline-flex items-center gap-2 text-[#735B25] text-xs font-bold uppercase tracking-[0.14em] mb-2.5">
               <span className="w-5 h-[2px] bg-[#735B25]" />
-              ABOUT MANAV CANVASSERS
+              ABOUT MANAV CANVASSING
             </div>
 
             <h2 className="text-[#0B251B] font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-bold leading-[1.2] mb-3.5">
@@ -27,7 +27,7 @@ export default function CompanySection() {
             </h2>
 
             <p className="text-stone-700 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-              Manav Canvassers is a Vadodara-based cattle-feed broker and
+              Manav Canvassing is a Vadodara-based cattle-feed broker and
               sourcing partner serving businesses across the agricultural feed
               market. We connect buyers and suppliers of cattle-feed ingredients
               and agricultural commodities, helping businesses find suitable
@@ -52,6 +52,7 @@ export default function CompanySection() {
                 <span
                   className="material-symbols-outlined text-[#735B25] text-xl mb-1.5 block"
                   style={{ fontVariationSettings: "'FILL' 0" }}
+                  aria-hidden="true"
                 >
                   handshake
                 </span>
@@ -65,6 +66,7 @@ export default function CompanySection() {
                 <span
                   className="material-symbols-outlined text-[#735B25] text-xl mb-1.5 block"
                   style={{ fontVariationSettings: "'FILL' 0" }}
+                  aria-hidden="true"
                 >
                   verified
                 </span>
@@ -78,6 +80,7 @@ export default function CompanySection() {
                 <span
                   className="material-symbols-outlined text-[#735B25] text-xl mb-1.5 block"
                   style={{ fontVariationSettings: "'FILL' 0" }}
+                  aria-hidden="true"
                 >
                   local_shipping
                 </span>
@@ -90,12 +93,13 @@ export default function CompanySection() {
 
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-[#0B251B] hover:text-[#735B25] font-semibold text-xs sm:text-sm border-b-2 border-[#735B25] pb-0.5 transition-colors"
+              className="inline-flex items-center gap-2 text-[#0B251B] hover:text-[#735B25] font-semibold text-xs sm:text-sm border-b-2 border-[#735B25] pb-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#735B25] rounded"
             >
               Learn More About Our Process & Network
               <span
                 className="material-symbols-outlined text-sm font-bold"
                 style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
               >
                 arrow_forward
               </span>
@@ -118,13 +122,14 @@ export default function CompanySection() {
                   backgroundImage: "radial-gradient(#735B25 2px, transparent 2px)",
                   backgroundSize: "12px 12px",
                 }}
+                aria-hidden="true"
               />
 
               {/* Main background image */}
               <div className="relative z-1 ml-auto w-[86%] rounded-2xl overflow-hidden shadow-xl border border-stone-200/80 aspect-[4/3]">
                 <Image
                   src="/assets/aboutHomepage/img1.jpg"
-                  alt="Manav Canvassers Cattle Feed Facility and Operations"
+                  alt="Manav Canvassing Cattle Feed Facility and Operations"
                   fill
                   className="object-cover object-center hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 1024px) 80vw, 35vw"
@@ -135,7 +140,7 @@ export default function CompanySection() {
               <div className="relative z-10 -mt-20 sm:-mt-28 w-[54%] rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border-4 sm:border-[5px] border-white aspect-square">
                 <Image
                   src="/assets/aboutHomepage/imag2.png"
-                  alt="Cattle Feed Ingredients Quality"
+                  alt="Cattle Feed Ingredients Quality Testing"
                   fill
                   className="object-cover object-center hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 1024px) 50vw, 20vw"

@@ -5,7 +5,7 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
+  useCdn: false,
   perspective: "published",
   stega: { enabled: false },
 });
@@ -18,7 +18,7 @@ export function isSanityConfigured(): boolean {
   try {
     return Boolean(
       process.env.NEXT_PUBLIC_SANITY_PROJECT_ID &&
-        process.env.NEXT_PUBLIC_SANITY_PROJECT_ID.length > 0
+      process.env.NEXT_PUBLIC_SANITY_PROJECT_ID.length > 0
     );
   } catch {
     return false;

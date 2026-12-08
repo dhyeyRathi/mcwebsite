@@ -111,4 +111,26 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
+}
+
+/* Enhanced focus visibility for keyboard navigation accessibility */
+:focus-visible {
+  outline: 2px solid #735b25;
+  outline-offset: 2px;
+}
+
+/* Respect user preference for reduced motion (WCAG 2.2.2 / 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fab-pulse-effect {
+    animation: none !important;
+  }
+}

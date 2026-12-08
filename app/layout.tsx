@@ -6,49 +6,41 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
   weight: ["600", "700"],
+  display: "swap",
 });
 
 import JsonLd, {
   getOrganizationSchema,
   getLocalBusinessSchema,
+  getWebsiteSchema,
 } from "@/components/JsonLd";
 
-import { constructPageMetadata, getSiteSettingsAction } from "@/app/actions/sanity";
+import { fetchSanityPageMetadata, getSiteSettingsAction } from "@/app/actions/sanity";
+import InquirySidePopup from "@/components/InquirySidePopup";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const baseMeta = await constructPageMetadata("home", {
-    title: "Manav Canvassers - Your Trusted Partner for Premium Cattle Feed Solutions",
-    description:
-      "Manav Canvassers is a Vadodara-based cattle-feed brokerage and sourcing partner connecting businesses with quality cattle-feed ingredients and agricultural commodities across India.",
-    path: "/",
-    keywords: [
-      "Cattle Feed Brokerage Vadodara",
-      "Maize DDGS Gujarat",
-      "Maize DOC Supplier",
-      "Rice DDGS India",
-      "Wheat Bran Wholesale",
-      "Animal Nutrition APMC",
-      "Manav Canvassers",
-    ],
-  });
+  const [homeMeta, siteSettings] = await Promise.all([
+    fetchSanityPageMetadata("home"),
+    getSiteSettingsAction(),
+  ]);
+  const company = siteSettings.companyName || "Manav Canvassing";
 
   return {
-    ...baseMeta,
+    ...homeMeta,
     metadataBase: new URL("https://manavcanvassers.com"),
     title: {
-      default:
-        (baseMeta.title as string) ||
-        "Manav Canvassers - Your Trusted Partner for Premium Cattle Feed Solutions",
-      template: "%s | Manav Canvassers",
+      default: (homeMeta.title as string) || company,
+      template: `%s | ${company}`,
     },
-    authors: [{ name: "Manav Canvassers" }],
-    creator: "Manav Canvassers",
+    authors: [{ name: company }],
+    creator: company,
     icons: {
       icon: "/assets/logo/favicon-square.png",
       shortcut: "/assets/logo/favicon-square.png",
@@ -65,6 +57,7 @@ export default async function RootLayout({
   const siteSettings = await getSiteSettingsAction();
   const orgSchema = getOrganizationSchema(siteSettings);
   const localBizSchema = getLocalBusinessSchema(siteSettings);
+  const websiteSchema = getWebsiteSchema();
 
   return (
     <html
@@ -72,6 +65,8 @@ export default async function RootLayout({
       className={`${manrope.variable} ${sourceSerif.variable} scroll-smooth antialiased`}
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="icon" href="/assets/logo/favicon-square.png" type="image/png" />
         <link
           rel="stylesheet"
@@ -79,11 +74,18 @@ export default async function RootLayout({
         />
         <JsonLd data={orgSchema} />
         <JsonLd data={localBizSchema} />
+        <JsonLd data={websiteSchema} />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-on-background antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:bg-[#0B251B] focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg focus:text-sm focus:font-semibold"
+        >
+          Skip to main content
+        </a>
         {children}
+        <InquirySidePopup siteSettings={siteSettings} />
       </body>
     </html>
   );
 }
-

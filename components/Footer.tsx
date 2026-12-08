@@ -15,7 +15,7 @@ export default function Footer({ siteSettings }: FooterProps) {
 
   const tagline =
     siteSettings?.tagline ||
-    "Your Trusted Partner for Premium Cattle Feed Solutions";
+    "Live Stock Feed Solutions";
   const address =
     siteSettings?.address ||
     "F-02, Dalal Bhavan, Hathi Khana, Vadodara – 390006, Gujarat";
@@ -45,20 +45,25 @@ export default function Footer({ siteSettings }: FooterProps) {
     >
       <div className="max-w-7xl mx-auto px-4 md:px-16 grid grid-cols-1 md:grid-cols-5 gap-10 mb-16">
         <div className="md:col-span-2">
-          <Link href="/" className="block mb-6">
+          <Link href="/" aria-label="Manav Canvassing Home" className="inline-flex items-center gap-3 mb-5 group focus-visible:outline-2 focus-visible:outline-[#C8A96B] rounded">
             <Image
               src="/assets/logo/logo.png"
-              alt="Manav Canvassers Logo"
+              alt="Manav Canvassing Logo"
               width={200}
               height={50}
-              className="h-7 sm:h-8 w-auto object-contain origin-left"
+              className="h-9 sm:h-10 w-auto object-contain origin-left"
             />
+            <div className="flex flex-col">
+              <span className="text-white font-serif font-bold text-lg tracking-tight leading-none group-hover:text-[#C8A96B] transition-colors">
+                Manav Canvassing
+              </span>
+              <span className="text-[#C8A96B] text-[10px] font-semibold uppercase tracking-wider mt-1">
+                {tagline}
+              </span>
+            </div>
           </Link>
-          <p className="text-[#C8A96B] text-sm font-semibold tracking-wide mb-2">
-            {tagline}
-          </p>
           <p className="text-stone-400 text-sm leading-relaxed max-w-sm mb-6">
-            Connecting businesses across the cattle-feed and agricultural
+            Connecting businesses across the livestock, dairy, and cattle-feed agricultural
             commodity supply chain.
           </p>
           <div className="text-xs text-stone-400 space-y-1 bg-white/5 p-4 rounded-lg border border-white/10 max-w-sm">
@@ -66,12 +71,13 @@ export default function Footer({ siteSettings }: FooterProps) {
               <span
                 className="material-symbols-outlined text-sm text-[#C8A96B]"
                 style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
               >
                 location_on
               </span>
               APMC Vadodara Central Market
             </p>
-            <p>{address}</p>
+            <address className="not-italic">{address}</address>
           </div>
         </div>
 
@@ -81,19 +87,19 @@ export default function Footer({ siteSettings }: FooterProps) {
           </h4>
           <ul className="space-y-2.5 text-sm text-stone-300">
             <li>
-              <Link href="/" className="hover:text-white transition-colors">
+              <Link href="/" className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded">
                 Home
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-white transition-colors">
+              <Link href="/about" className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded">
                 About Us
               </Link>
             </li>
             <li>
               <Link
                 href="/products"
-                className="hover:text-white transition-colors"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
               >
                 Products We Deal In
               </Link>
@@ -101,7 +107,7 @@ export default function Footer({ siteSettings }: FooterProps) {
             <li>
               <Link
                 href="/customers"
-                className="hover:text-white transition-colors"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
               >
                 Who We Serve
               </Link>
@@ -109,7 +115,7 @@ export default function Footer({ siteSettings }: FooterProps) {
             <li>
               <Link
                 href="/contact"
-                className="hover:text-white transition-colors"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
               >
                 Contact & Sourcing Desk
               </Link>
@@ -117,55 +123,55 @@ export default function Footer({ siteSettings }: FooterProps) {
           </ul>
         </div>
 
-        <div className="flex flex-col justify-center ">
+        <div className="flex flex-col justify-center">
           <h4 className="text-[#C8A96B] font-serif font-bold text-base uppercase tracking-wider mb-6">
             Key Commodities
           </h4>
           <ul className="space-y-2.5 text-sm text-stone-300">
             <li>
               <Link
-                href="/products"
-                className="hover:text-white transition-colors"
+                href="/products/maize-ddgs"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
               >
-                Maize DDGS & Maize DOC
+                Maize DDGS
               </Link>
             </li>
             <li>
               <Link
-                href="/products"
-                className="hover:text-white transition-colors"
+                href="/products/maize-doc"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
               >
-                Rice DDGS & Rice Polish
+                Maize DOC
               </Link>
             </li>
             <li>
               <Link
-                href="/products"
-                className="hover:text-white transition-colors"
+                href="/products/rice-ddgs"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
               >
-                Wheat Bran & Rice Broken
+                Rice DDGS
               </Link>
             </li>
             <li>
               <Link
-                href="/products"
-                className="hover:text-white transition-colors"
+                href="/products/wheat-bran"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
+              >
+                Wheat Bran
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/products/gn-doc"
+                className="hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
               >
                 GN DOC & Rapeseed DOC
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/products"
-                className="hover:text-white transition-colors"
-              >
-                Commercial Cattle Feed
               </Link>
             </li>
           </ul>
         </div>
 
-        <div className="flex flex-col justify-center ">
+        <div className="flex flex-col justify-center">
           <h4 className="text-[#C8A96B] font-serif font-bold text-base uppercase tracking-wider mb-6">
             Direct Contacts
           </h4>
@@ -188,7 +194,8 @@ export default function Footer({ siteSettings }: FooterProps) {
                       <span key={phone}>
                         <a
                           href={`tel:${phone.replace(/\s+/g, "")}`}
-                          className="hover:text-[#C8A96B] transition-colors"
+                          aria-label={`Call ${contact.name} at ${phone}`}
+                          className="hover:text-[#C8A96B] transition-colors focus-visible:outline-1 focus-visible:outline-[#C8A96B] rounded"
                         >
                           {phone}
                         </a>
@@ -205,7 +212,8 @@ export default function Footer({ siteSettings }: FooterProps) {
                 href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white px-3.5 py-2 rounded font-semibold text-xs transition-colors shadow-sm"
+                aria-label={`Chat on WhatsApp with Manav Canvassing at +${whatsappNumber}`}
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white px-3.5 py-2 rounded font-semibold text-xs transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-white"
               >
                 Chat on WhatsApp
               </a>
@@ -215,7 +223,7 @@ export default function Footer({ siteSettings }: FooterProps) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-        <p>© {currentYear} Manav Canvassers. All rights reserved.</p>
+        <p>© {currentYear} Manav Canvassing. All rights reserved.</p>
         <p className="text-[#C8A96B] font-semibold text-center">
           Quality Feed. Healthy Livestock. Better Tomorrow.
         </p>

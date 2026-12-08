@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Manav Canvassers",
-    short_name: "Manav Canvassers",
-    description: "Premium Cattle Feed Brokerage & Sourcing Desk | APMC Vadodara, Gujarat",
+    name: "Manav Canvassing",
+    short_name: "Manav Canvassing",
+    description: "Live Stock Feed Solutions | APMC Vadodara, Gujarat",
     start_url: "/",
     display: "standalone",
     background_color: "#081E16",

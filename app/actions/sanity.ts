@@ -12,7 +12,7 @@ import {
   allPageMetadataQuery,
   allTeamMembersQuery,
 } from "@/sanity/lib/queries";
-import { allProducts, ProductItem } from "@/data/products";
+import { allProducts } from "@/data/products";
 import { testimonials as staticTestimonials, Testimonial } from "@/data/testimonials";
 
 export interface TeamMember {
@@ -29,17 +29,58 @@ export interface TeamMember {
 }
 
 // ─── Types ───────────────────────────────────────────────────
+
+export interface ProductBenefit {
+  title: string;
+  description: string;
+}
+
+export interface ProductComparison {
+  parameter: string;
+  thisProduct: string;
+  traditional: string;
+}
+
+export interface ProductSpecification {
+  key: string;
+  value: string;
+  note?: string;
+}
+
+export interface RelatedProductRef {
+  _id: string;
+  title: string;
+  slug: string;
+  category: string;
+  shortDescription?: string;
+  imageUrl?: string;
+  alt?: string;
+  tags?: string[];
+}
+
 export interface SanityProductItem {
   _id: string;
   title: string;
   slug: string;
   category: string;
+  shortDescription?: string;
   description: string;
   imageUrl?: string;
   alt?: string;
   tags?: string[];
   featured?: boolean;
-  specifications?: Array<{ key: string; value: string }>;
+  order?: number;
+  // Detail page fields
+  longDescription?: Array<Record<string, unknown>>; // Portable Text blocks
+  applications?: string[];
+  benefits?: ProductBenefit[];
+  comparisonTable?: ProductComparison[];
+  relatedProducts?: RelatedProductRef[];
+  appearance?: string;
+  packaging?: string;
+  shelfLife?: string;
+  storageInstructions?: string;
+  specifications?: ProductSpecification[];
   seo?: {
     metaTitle?: string;
     metaDescription?: string;
@@ -102,12 +143,22 @@ export interface SiteSettingsData {
     metaTitle?: string;
     metaDescription?: string;
     keywords?: string[];
+    canonicalUrl?: string;
+    ogTitle?: string;
+    ogDescription?: string;
+    ogImageUrl?: string;
+    twitterTitle?: string;
+    twitterDescription?: string;
+    twitterImageUrl?: string;
+    twitterCard?: "summary_large_image" | "summary";
+    noIndex?: boolean;
+    noFollow?: boolean;
   };
 }
 
 const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
-  companyName: "Manav Canvassers",
-  tagline: "Your Trusted Partner for Premium Cattle Feed Solutions",
+  companyName: "Manav Canvassing",
+  tagline: "Live Stock Feed Solutions",
   email: "manavcanvassers@gmail.com",
   whatsappNumber: "919642174768",
   address: "F-02, Dalal Bhavan, APMC Market, Hathi Khana, Vadodara – 390006, Gujarat",
@@ -155,12 +206,19 @@ export async function getProductsAction(): Promise<SanityProductItem[]> {
     title: p.title,
     slug: p.id,
     category: p.category,
+    shortDescription: p.shortDescription,
     description: p.description,
     imageUrl: p.image,
     alt: p.alt,
     tags: p.tags,
     featured: p.featured,
+    order: p.order,
     specifications: p.specifications,
+    applications: p.applications,
+    appearance: p.appearance,
+    packaging: p.packaging,
+    shelfLife: p.shelfLife,
+    storageInstructions: p.storageInstructions,
   }));
 }
 
@@ -214,12 +272,19 @@ export async function getProductBySlugAction(
     title: staticProduct.title,
     slug: staticProduct.id,
     category: staticProduct.category,
+    shortDescription: staticProduct.shortDescription,
     description: staticProduct.description,
     imageUrl: staticProduct.image,
     alt: staticProduct.alt,
     tags: staticProduct.tags,
     featured: staticProduct.featured,
+    order: staticProduct.order,
     specifications: staticProduct.specifications,
+    applications: staticProduct.applications,
+    appearance: staticProduct.appearance,
+    packaging: staticProduct.packaging,
+    shelfLife: staticProduct.shelfLife,
+    storageInstructions: staticProduct.storageInstructions,
   };
 }
 
@@ -273,14 +338,14 @@ export async function getSiteSettingsAction(): Promise<SiteSettingsData> {
         { next: { revalidate: 3600, tags: ["settings"] } }
       );
       if (settings && settings.companyName) {
-        const rawContacts =
+        const rawContacts: ContactPerson[] =
           settings.contacts?.length
             ? settings.contacts
-            : (settings as any).brokers?.length
-            ? (settings as any).brokers
+            : settings.brokers?.length
+            ? settings.brokers
             : DEFAULT_SITE_SETTINGS.contacts;
 
-        const contactsList: ContactPerson[] = rawContacts.map((c: any) => {
+        const contactsList: ContactPerson[] = rawContacts.map((c) => {
           const numbers =
             Array.isArray(c.contactNumbers) && c.contactNumbers.length > 0
               ? c.contactNumbers
@@ -325,7 +390,11 @@ export async function getAllFrontendDataAction() {
     getSiteSettingsAction(),
   ]);
 
-  return { products, testimonials, siteSettings };
+  return {
+    products,
+    testimonials,
+    siteSettings,
+  };
 }
 
 /**
@@ -336,7 +405,7 @@ export async function getPageMetadataAction(
 ): Promise<PageSeoData | null> {
   if (isSanityConfigured()) {
     try {
-      const data = await client.fetch<any>(
+      const data = await client.fetch<(PageSeoData & { seo?: PageSeoData }) | null>(
         pageMetadataBySlugQuery,
         { slug },
         { next: { revalidate: 60, tags: ["metadata", "pageMetadata", "settings"] } }
@@ -354,10 +423,10 @@ export async function getPageMetadataAction(
 /**
  * Server Action: Fetches all page metadata from the Sanity metadata document.
  */
-export async function getAllPageMetadataAction(): Promise<any[]> {
+export async function getAllPageMetadataAction(): Promise<PageMetadataDoc[]> {
   if (isSanityConfigured()) {
     try {
-      const data = await client.fetch<any[]>(
+      const data = await client.fetch<PageMetadataDoc[]>(
         allPageMetadataQuery,
         {},
         { next: { revalidate: 60, tags: ["metadata", "pageMetadata", "settings"] } }
@@ -444,52 +513,46 @@ export async function getTeamMembersAction(): Promise<TeamMember[]> {
   return fallbackTeamMembers;
 }
 
+// ─── Universal Reusable Sanity Metadata APIs ─────────────────
 
 /**
- * Helper: Builds 100% dynamic Next.js Metadata fetched from the Sanity metadata document,
- * falling back gracefully to siteSettings.defaultSeo and hardcoded defaults.
+ * Universal Reusable Metadata API for Pages:
+ * Fetches 100% of metadata directly from Sanity CMS (metadata document for slug),
+ * falling back to Sanity siteSettings.defaultSeo if any property is not explicitly set in the page document.
  */
-export async function constructPageMetadata(
-  slug: string,
-  fallback: {
-    title: string;
-    description: string;
-    path: string;
-    keywords?: string[];
-    ogImage?: string;
-  }
-): Promise<Metadata> {
+export async function fetchSanityPageMetadata(slug: string): Promise<Metadata> {
   const [pageSeo, siteSettings] = await Promise.all([
     getPageMetadataAction(slug),
     getSiteSettingsAction(),
   ]);
 
-  const title =
-    pageSeo?.metaTitle ||
+  const defaultTitle =
     siteSettings.defaultSeo?.metaTitle ||
-    fallback.title;
-
-  const description =
-    pageSeo?.metaDescription ||
+    `${siteSettings.companyName} - ${siteSettings.tagline || "Live Stock Feed Solutions"}`;
+  const defaultDesc =
     siteSettings.defaultSeo?.metaDescription ||
-    fallback.description;
+    siteSettings.tagline ||
+    "";
+  const defaultKeywords = siteSettings.defaultSeo?.keywords || [];
+  const defaultPath = slug === "home" ? "" : `/${slug}`;
+  const defaultUrl = `https://manavcanvassers.com${defaultPath}`;
 
+  const title = pageSeo?.metaTitle || defaultTitle;
+  const description = pageSeo?.metaDescription || defaultDesc;
   const keywords =
     pageSeo?.keywords && pageSeo.keywords.length > 0
       ? pageSeo.keywords
-      : siteSettings.defaultSeo?.keywords && siteSettings.defaultSeo.keywords.length > 0
-      ? siteSettings.defaultSeo.keywords
-      : fallback.keywords || [];
-
+      : defaultKeywords;
   const canonical =
     pageSeo?.canonicalUrl ||
-    `https://manavcanvassers.com${fallback.path === "/" ? "" : fallback.path}`;
+    siteSettings.defaultSeo?.canonicalUrl ||
+    defaultUrl;
 
   const ogTitle = pageSeo?.ogTitle || title;
   const ogDescription = pageSeo?.ogDescription || description;
   const ogImage =
     pageSeo?.ogImageUrl ||
-    fallback.ogImage ||
+    siteSettings.defaultSeo?.ogImageUrl ||
     "/assets/company/grains_display.jpg";
 
   const twitterTitle = pageSeo?.twitterTitle || ogTitle;
@@ -497,11 +560,11 @@ export async function constructPageMetadata(
   const twitterImage = pageSeo?.twitterImageUrl || ogImage;
   const twitterCard = pageSeo?.twitterCard || "summary_large_image";
 
-  // Strict check for noIndex and noFollow directly from Sanity
   const shouldIndex = !(pageSeo?.noIndex === true);
   const shouldFollow = !(pageSeo?.noFollow === true);
 
   return {
+    metadataBase: new URL("https://manavcanvassers.com"),
     title,
     description,
     keywords,
@@ -520,7 +583,7 @@ export async function constructPageMetadata(
       title: ogTitle,
       description: ogDescription,
       url: canonical,
-      siteName: siteSettings.companyName || "Manav Canvassers",
+      siteName: siteSettings.companyName || "Manav Canvassing",
       images: [
         {
           url: ogImage,
@@ -540,4 +603,113 @@ export async function constructPageMetadata(
   };
 }
 
+/**
+ * Universal Reusable Metadata API for Individual Products:
+ * Fetches 100% of metadata directly from Sanity CMS for an individual product,
+ * using the product document's `seo` fields, falling back to product fields & siteSettings.
+ */
+export async function fetchSanityProductMetadata(slug: string): Promise<Metadata> {
+  const [product, siteSettings] = await Promise.all([
+    getProductBySlugAction(slug),
+    getSiteSettingsAction(),
+  ]);
 
+  if (!product) {
+    return {
+      title: "Product Not Found | Manav Canvassing",
+    };
+  }
+
+  const title =
+    product.seo?.metaTitle ||
+    `${product.title} - Livestock & Cattle Feed Ingredient | ${siteSettings.companyName || "Manav Canvassing"}`;
+  const description = product.seo?.metaDescription || product.description;
+  const keywords =
+    product.seo?.keywords && product.seo.keywords.length > 0
+      ? product.seo.keywords
+      : product.tags || [];
+  const canonical =
+    product.seo?.canonicalUrl ||
+    `https://manavcanvassers.com/products/${product.slug}`;
+
+  const ogTitle = product.seo?.ogTitle || title;
+  const ogDescription = product.seo?.ogDescription || description;
+  const ogImage =
+    product.seo?.ogImageUrl ||
+    product.imageUrl ||
+    "/assets/company/grains_display.jpg";
+
+  const twitterTitle = product.seo?.twitterTitle || ogTitle;
+  const twitterDescription = product.seo?.twitterDescription || ogDescription;
+  const twitterImage = product.seo?.twitterImageUrl || ogImage;
+  const twitterCard = product.seo?.twitterCard || "summary_large_image";
+
+  const shouldIndex = !(product.seo?.noIndex === true);
+  const shouldFollow = !(product.seo?.noFollow === true);
+
+  return {
+    metadataBase: new URL("https://manavcanvassers.com"),
+    title,
+    description,
+    keywords,
+    robots: {
+      index: shouldIndex,
+      follow: shouldFollow,
+      googleBot: {
+        index: shouldIndex,
+        follow: shouldFollow,
+      },
+    },
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      title: ogTitle,
+      description: ogDescription,
+      url: canonical,
+      siteName: siteSettings.companyName || "Manav Canvassing",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: product.alt || ogTitle,
+        },
+      ],
+      type: "website",
+    },
+    twitter: {
+      card: twitterCard,
+      title: twitterTitle,
+      description: twitterDescription,
+      images: [twitterImage],
+    },
+  };
+}
+
+/**
+ * Reusable metadata builder: delegates to fetchSanityPageMetadata.
+ */
+export async function constructPageMetadata(
+  slug: string,
+  fallback?: {
+    title?: string;
+    description?: string;
+    path?: string;
+    keywords?: string[];
+    ogImage?: string;
+  }
+): Promise<Metadata> {
+  const meta = await fetchSanityPageMetadata(slug);
+  if (!fallback) return meta;
+
+  return {
+    ...meta,
+    title: meta.title || fallback.title,
+    description: meta.description || fallback.description,
+    keywords:
+      meta.keywords && (meta.keywords as string[]).length > 0
+        ? meta.keywords
+        : fallback.keywords,
+  };
+}

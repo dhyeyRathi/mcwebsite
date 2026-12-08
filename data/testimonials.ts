@@ -9,14 +9,14 @@ export const testimonials: Testimonial[] = [
   {
     id: "rahul-mehta",
     quote:
-      "Manav Canvassers made sourcing cattle feed ingredients effortless. Their brokerage network is unmatched — we get the best prices without the hassle of dealing with multiple suppliers.",
+      "Manav Canvassing made sourcing cattle feed ingredients effortless. Their brokerage network is unmatched — we get the best prices without the hassle of dealing with multiple suppliers.",
     name: "Rahul Mehta",
     role: "Director, Mehta Agro Exports",
   },
   {
     id: "ankit-shah",
     quote:
-      "As a feed mill operator, finding reliable raw material suppliers was our biggest challenge. Manav Canvassers bridges that gap perfectly — consistent quality, transparent pricing.",
+      "As a feed mill operator, finding reliable raw material suppliers was our biggest challenge. Manav Canvassing bridges that gap perfectly — consistent quality, transparent pricing.",
     name: "Ankit Shah",
     role: "Operations Head, Global Feed Solutions",
   },
@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "sanjay-verma",
     quote:
-      "We have been working with Manav Canvassers for over five years. Their prompt communication and vast network of trusted suppliers give us immense confidence in our supply chain.",
+      "We have been working with Manav Canvassing for over five years. Their prompt communication and vast network of trusted suppliers give us immense confidence in our supply chain.",
     name: "Sanjay Verma",
     role: "Founder, Verma Dairy Feeds",
   },

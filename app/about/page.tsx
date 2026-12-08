@@ -3,26 +3,21 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 import Image from "next/image";
+import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 import {
   getSiteSettingsAction,
   getTeamMembersAction,
-  constructPageMetadata,
+  fetchSanityPageMetadata,
 } from "@/app/actions/sanity";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return constructPageMetadata("about", {
-    title: "About Us - 30+ Years of Trusted Cattle Feed Brokerage | Manav Canvassers",
-    description:
-      "Learn more about Manav Canvassers, our heritage in APMC Vadodara grain brokerage, and our reliable pan-India feed supply chain network.",
-    path: "/about",
-    keywords: [
-      "About Manav Canvassers",
-      "Cattle Feed Broker Vadodara",
-      "APMC Hathi Khana Market",
-      "Feed Brokerage Network",
-    ],
-  });
+  return fetchSanityPageMetadata("about");
 }
+
+const breadcrumbs = [
+  { name: "Home", url: "https://manavcanvassers.com" },
+  { name: "About Us", url: "https://manavcanvassers.com/about" },
+];
 
 export default async function AboutPage() {
   const [siteSettings, teamMembers] = await Promise.all([
@@ -32,14 +27,15 @@ export default async function AboutPage() {
 
   return (
     <div className="w-full font-sans antialiased selection:bg-secondary-container selection:text-on-secondary-container bg-background">
+      <JsonLd data={getBreadcrumbSchema(breadcrumbs)} />
       <Header siteSettings={siteSettings} />
-      <main className="pt-20">
+      <main id="main-content" className="pt-20">
         {/* Page Hero */}
         <section className="relative w-full h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image
               src="/assets/company/crop_field.jpg"
-              alt="Manav Canvassers Agricultural Field"
+              alt="Manav Canvassing Agricultural Sourcing and Cattle Feed Supply"
               fill
               className="object-cover object-center"
               priority
@@ -48,10 +44,10 @@ export default async function AboutPage() {
           </div>
           <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
             <h1 className="text-white font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-4 drop-shadow-md">
-              About Us
+              About Manav Canvassing
             </h1>
             <p className="text-white/90 text-sm sm:text-base md:text-lg max-w-2xl mx-auto drop-shadow-sm font-medium">
-              Connecting Quality Feed With the Right Businesses
+              Connecting Quality Feed With the Right Businesses Since Decades
             </p>
           </div>
         </section>
@@ -66,7 +62,7 @@ export default async function AboutPage() {
                   WHO WE ARE
                 </div>
                 <h2 className="text-[#0B251B] font-serif text-xl sm:text-2xl lg:text-3xl font-bold leading-snug mb-4">
-                  Manav Canvassers is a Vadodara-based cattle-feed broker and sourcing partner.
+                  Manav Canvassing is a Vadodara-based livestock-feed broker and sourcing partner.
                 </h2>
                 <div className="space-y-3 text-stone-600 text-xs sm:text-sm leading-relaxed">
                   <p>
@@ -87,7 +83,7 @@ export default async function AboutPage() {
                 <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl border border-stone-200/80 aspect-[4/3] max-h-[340px] w-full">
                   <Image
                     src="/assets/aboutHomepage/img1.jpg"
-                    alt="Manav Canvassers Operations"
+                    alt="Manav Canvassing Operations and Market Facility"
                     fill
                     className="object-cover object-center"
                   />
@@ -139,7 +135,7 @@ export default async function AboutPage() {
               <div className="lg:col-span-5 relative h-[300px] sm:h-[360px] rounded-2xl overflow-hidden shadow-xl border border-stone-200/80">
                 <Image
                   src="/assets/company/grains_display.jpg"
-                  alt="Quality feed grains"
+                  alt="Quality feed grains and raw cattle feed materials"
                   fill
                   className="object-cover object-center"
                 />
@@ -205,7 +201,7 @@ export default async function AboutPage() {
                       {member.imageUrl ? (
                         <Image
                           src={member.imageUrl}
-                          alt={member.name}
+                          alt={`${member.name} - ${member.role} at Manav Canvassing`}
                           fill
                           className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -217,7 +213,7 @@ export default async function AboutPage() {
                       )}
                     </div>
 
-                    {/* 42% Height Text Box — Expands to h-full on hover, covering the image */}
+                    {/* 42% Height Text Box */}
                     <div className="absolute inset-x-0 bottom-0 h-[42%] group-hover:h-full bg-white z-20 transition-all duration-500 ease-in-out p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden shadow-[-4px_0_12px_rgba(0,0,0,0.06)] border-t border-stone-100 group-hover:border-t-0">
                       {/* Top content area */}
                       <div className="flex-1 flex flex-col overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
@@ -225,7 +221,7 @@ export default async function AboutPage() {
                           <h3 className="text-[#0B251B] font-bold text-sm sm:text-base leading-snug group-hover:text-[#735B25] transition-colors">
                             {member.name}
                           </h3>
-                          <span className="material-symbols-outlined text-xs text-stone-400 group-hover:rotate-180 transition-transform duration-300 shrink-0 mt-0.5">
+                          <span className="material-symbols-outlined text-xs text-stone-400 group-hover:rotate-180 transition-transform duration-300 shrink-0 mt-0.5" aria-hidden="true">
                             keyboard_arrow_up
                           </span>
                         </div>
@@ -240,7 +236,7 @@ export default async function AboutPage() {
                           </p>
                         )}
 
-                        {/* Specialization tags (revealed on hover) */}
+                        {/* Specialization tags */}
                         {member.specialties && member.specialties.length > 0 && (
                           <div className="hidden group-hover:flex flex-wrap gap-1 mt-3 pt-2.5 border-t border-stone-100 transition-opacity duration-300">
                             {member.specialties.map((tag, idx) => (
@@ -255,7 +251,7 @@ export default async function AboutPage() {
                         )}
                       </div>
 
-                      {/* Options at bottom for calling and emailing (takes 0px when unhovered, appears on hover) */}
+                      {/* Options at bottom for calling and emailing */}
                       {(member.phone || member.email) && (
                         <div className="hidden group-hover:flex pt-3 mt-2 border-t border-stone-200 items-center gap-2 shrink-0 animate-in fade-in duration-300">
                           {member.phone && (
@@ -263,8 +259,9 @@ export default async function AboutPage() {
                               href={`tel:${member.phone.replace(/\s+/g, "")}`}
                               className="flex-1 py-1.5 px-2.5 bg-[#0B251B] hover:bg-[#002518] text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 shadow-sm transition-colors"
                               title={`Call ${member.name}`}
+                              aria-label={`Call ${member.name} at ${member.phone}`}
                             >
-                              <span className="material-symbols-outlined text-xs">call</span>
+                              <span className="material-symbols-outlined text-xs" aria-hidden="true">call</span>
                               <span>Call</span>
                             </a>
                           )}
@@ -273,8 +270,9 @@ export default async function AboutPage() {
                               href={`mailto:${member.email}`}
                               className="flex-1 py-1.5 px-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 border border-stone-200 transition-colors"
                               title={`Email ${member.name}`}
+                              aria-label={`Email ${member.name} at ${member.email}`}
                             >
-                              <span className="material-symbols-outlined text-xs text-[#0B251B]">mail</span>
+                              <span className="material-symbols-outlined text-xs text-[#0B251B]" aria-hidden="true">mail</span>
                               <span>Email</span>
                             </a>
                           )}
@@ -291,14 +289,14 @@ export default async function AboutPage() {
         {/* Quality Section */}
         <section className="w-full lg:min-h-[calc(100vh-5rem)] flex flex-col justify-center items-center py-12 lg:py-6 bg-[#002518] text-white text-center">
           <div className="max-w-4xl mx-auto px-4 md:px-12 w-full">
-            <span className="material-symbols-outlined text-4xl text-secondary-fixed mb-6 block" style={{ fontVariationSettings: "'FILL' 1" }}>
+            <span className="material-symbols-outlined text-4xl text-secondary-fixed mb-6 block" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
               workspace_premium
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-6 text-white drop-shadow-sm">
               Quality Feed. Healthy Livestock. Better Tomorrow.
             </h2>
             <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl mx-auto">
-              Quality feed is the foundation of healthy livestock and successful dairy operations. At Manav Canvassers, we believe better sourcing begins with quality products, dependable supply relationships and a clear understanding of customer requirements.
+              Quality feed is the foundation of healthy livestock and successful dairy operations. At Manav Canvassing, we believe better sourcing begins with quality products, dependable supply relationships and a clear understanding of customer requirements.
             </p>
             <p className="text-secondary-fixed font-medium text-sm sm:text-base max-w-2xl mx-auto">
               Our focus is on quality, reliability, value and long-term business relationships. Better sourcing creates better possibilities for businesses and the livestock they serve.

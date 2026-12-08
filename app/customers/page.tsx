@@ -4,26 +4,21 @@ import Footer from "@/components/Footer";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import Image from "next/image";
+import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 import {
   getTestimonialsAction,
   getSiteSettingsAction,
-  constructPageMetadata,
+  fetchSanityPageMetadata,
 } from "@/app/actions/sanity";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return constructPageMetadata("customers", {
-    title: "Who We Serve - Dairy Farms, Feed Mills & Agro Traders | Manav Canvassers",
-    description:
-      "Who we serve across the cattle feed and agricultural supply chain. Supporting dairy businesses, industrial feed manufacturers, and agro traders across India.",
-    path: "/customers",
-    keywords: [
-      "Feed Mills Sourcing",
-      "Dairy Farm Cattle Feed",
-      "Commercial Agro Traders",
-      "Livestock Feed Clients",
-    ],
-  });
+  return fetchSanityPageMetadata("customers");
 }
+
+const breadcrumbs = [
+  { name: "Home", url: "https://manavcanvassers.com" },
+  { name: "Who We Serve", url: "https://manavcanvassers.com/customers" },
+];
 
 export default async function CustomersPage() {
   const [testimonials, siteSettings] = await Promise.all([
@@ -33,14 +28,15 @@ export default async function CustomersPage() {
 
   return (
     <div className="w-full font-sans antialiased selection:bg-secondary-container selection:text-on-secondary-container bg-background">
+      <JsonLd data={getBreadcrumbSchema(breadcrumbs)} />
       <Header siteSettings={siteSettings} />
-      <main className="pt-20">
+      <main id="main-content" className="pt-20">
         {/* Page Hero */}
         <section className="relative w-full h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden bg-[#002518]">
           <div className="absolute inset-0 z-0">
             <Image
               src="/assets/hero/hero2.jpg"
-              alt="Dairy and Livestock Feed Operations"
+              alt="Dairy Farms and Livestock Feed Operations Supply Chain"
               fill
               className="object-cover object-center opacity-40"
               priority
@@ -49,10 +45,10 @@ export default async function CustomersPage() {
           </div>
           <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
             <h1 className="text-white font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-4 drop-shadow-md">
-              Who We Serve
+              Who We Serve Across India
             </h1>
             <p className="text-white/90 text-sm sm:text-base md:text-lg max-w-2xl mx-auto drop-shadow-sm font-medium">
-              Connecting the Cattle-Feed Supply Chain
+              Connecting Dairy Farms, Feed Mills, and Agro Traders With Quality Commodities
             </p>
           </div>
         </section>
@@ -69,7 +65,7 @@ export default async function CustomersPage() {
               Strong Market Connections
             </h2>
             <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-              The cattle-feed market depends on strong connections between suppliers, manufacturers, traders, distributors and buyers. Manav Canvassers works as a bridge between these participants, helping businesses find suitable sourcing opportunities and build dependable commercial relationships.
+              The cattle-feed market depends on strong connections between suppliers, manufacturers, traders, distributors and buyers. Manav Canvassing works as a bridge between these participants, helping businesses find suitable sourcing opportunities and build dependable commercial relationships.
             </p>
           </div>
         </section>
@@ -79,16 +75,16 @@ export default async function CustomersPage() {
           <div className="max-w-7xl mx-auto px-4 md:px-12 w-full">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {[
-                { icon: "agriculture", title: "Dairy Businesses", desc: "Supporting dairy businesses with access to cattle-feed ingredients and sourcing opportunities." },
-                { icon: "factory", title: "Feed Manufacturers", desc: "Connecting manufacturers with agricultural feed ingredients and raw materials." },
-                { icon: "handshake", title: "Feed Traders", desc: "Helping traders find suitable sourcing opportunities across the cattle-feed market." },
-                { icon: "local_shipping", title: "Distributors & Wholesalers", desc: "Supporting businesses involved in the distribution and supply of cattle-feed products." },
-                { icon: "pets", title: "Livestock Businesses", desc: "Helping livestock-related businesses source feed ingredients according to their requirements." },
-                { icon: "store", title: "Commercial Buyers", desc: "Connecting bulk and commercial buyers with suitable agricultural feed commodities." }
+                { icon: "agriculture", title: "Dairy Businesses", desc: "Supporting dairy businesses with access to high-protein cattle-feed ingredients and verified sourcing opportunities." },
+                { icon: "factory", title: "Feed Manufacturers", desc: "Connecting compound feed manufacturers with bulk raw materials, DDGS, and oilseed cakes with guaranteed specifications." },
+                { icon: "handshake", title: "Feed Traders", desc: "Helping traders find active buying and selling lots across major mandis and processing hubs nationwide." },
+                { icon: "local_shipping", title: "Distributors & Wholesalers", desc: "Supplying bulk volumes with scheduled mill-gate truck and rail dispatch for uninterrupted regional distribution." },
+                { icon: "pets", title: "Livestock Businesses", desc: "Helping livestock and cattle farms source tailored feed formulations meeting nutritional and budget criteria." },
+                { icon: "store", title: "Commercial Buyers", desc: "Assisting institutional buyers with seasonal price hedging, forward contracts, and bulk commodity procurement." }
               ].map((item, i) => (
                 <div key={i} className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-200 hover:shadow-md transition-all hover:-translate-y-1 duration-300 group">
                   <div className="w-14 h-14 bg-primary-container text-on-primary-container rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                    <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
                       {item.icon}
                     </span>
                   </div>

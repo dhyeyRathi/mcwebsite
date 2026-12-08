@@ -35,8 +35,8 @@ function StudioRedirect() {
 }
 
 export default defineConfig({
-  name: "manav-canvassers-studio",
-  title: "Manav Canvassers CMS",
+  name: "manav-canvassing-studio",
+  title: "Manav Canvassing CMS",
   projectId,
   dataset,
   plugins: [

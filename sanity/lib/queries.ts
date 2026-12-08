@@ -1,80 +1,83 @@
 import { groq } from "next-sanity";
 
-// ─── Products ────────────────────────────────────────────────
-export const allProductsQuery = groq`
-  *[_type == "product"] | order(featured desc, title asc) {
+// ─── Shared product field projections ─────────────────────────
+
+const productCardFields = `
+  _id,
+  title,
+  "slug": slug.current,
+  category,
+  shortDescription,
+  description,
+  image,
+  "imageUrl": coalesce(image.asset->url, imageUrl, ""),
+  alt,
+  tags,
+  featured,
+  order
+`;
+
+const productDetailFields = `
+  ${productCardFields},
+  longDescription,
+  applications,
+  benefits,
+  comparisonTable,
+  "relatedProducts": relatedProducts[]->{
     _id,
     title,
     "slug": slug.current,
     category,
-    description,
-    image,
+    shortDescription,
     "imageUrl": coalesce(image.asset->url, imageUrl, ""),
     alt,
-    tags,
-    featured,
+    tags
+  },
+  appearance,
+  packaging,
+  shelfLife,
+  storageInstructions,
+  specifications
+`;
+
+const seoFields = `
+  seo {
+    metaTitle,
+    metaDescription,
+    keywords,
+    canonicalUrl,
+    ogTitle,
+    ogDescription,
+    "ogImageUrl": coalesce(ogImage.asset->url, image.asset->url, imageUrl, ""),
+    twitterTitle,
+    twitterDescription,
+    "twitterImageUrl": coalesce(twitterImage.asset->url, ogImage.asset->url, image.asset->url, imageUrl, ""),
+    twitterCard,
+    noIndex,
+    noFollow
+  }
+`;
+
+// ─── Products ────────────────────────────────────────────────
+
+export const allProductsQuery = groq`
+  *[_type == "product"] | order(category asc, order asc, title asc) {
+    ${productCardFields},
     specifications,
-    seo {
-      metaTitle,
-      metaDescription,
-      keywords,
-      canonicalUrl,
-      ogTitle,
-      ogDescription,
-      "ogImageUrl": coalesce(ogImage.asset->url, image.asset->url, imageUrl, ""),
-      twitterTitle,
-      twitterDescription,
-      "twitterImageUrl": coalesce(twitterImage.asset->url, ogImage.asset->url, image.asset->url, imageUrl, ""),
-      twitterCard,
-      noIndex,
-      noFollow
-    }
+    ${seoFields}
   }
 `;
 
 export const featuredProductsQuery = groq`
-  *[_type == "product" && featured == true] | order(title asc) {
-    _id,
-    title,
-    "slug": slug.current,
-    category,
-    description,
-    image,
-    "imageUrl": coalesce(image.asset->url, imageUrl, ""),
-    alt,
-    tags,
-    featured
+  *[_type == "product" && featured == true] | order(order asc, title asc) {
+    ${productCardFields}
   }
 `;
 
 export const productBySlugQuery = groq`
   *[_type == "product" && slug.current == $slug][0] {
-    _id,
-    title,
-    "slug": slug.current,
-    category,
-    description,
-    image,
-    "imageUrl": coalesce(image.asset->url, imageUrl, ""),
-    alt,
-    tags,
-    featured,
-    specifications,
-    seo {
-      metaTitle,
-      metaDescription,
-      keywords,
-      canonicalUrl,
-      ogTitle,
-      ogDescription,
-      "ogImageUrl": coalesce(ogImage.asset->url, image.asset->url, imageUrl, ""),
-      twitterTitle,
-      twitterDescription,
-      "twitterImageUrl": coalesce(twitterImage.asset->url, ogImage.asset->url, image.asset->url, imageUrl, ""),
-      twitterCard,
-      noIndex,
-      noFollow
-    }
+    ${productDetailFields},
+    ${seoFields}
   }
 `;
 
@@ -136,7 +139,8 @@ export const siteSettingsQuery = groq`
 export const sitemapProductsQuery = groq`
   *[_type == "product" && defined(slug.current) && !(seo.noIndex == true)] {
     "slug": slug.current,
-    _updatedAt
+    _updatedAt,
+    "imageUrl": coalesce(image.asset->url, imageUrl, "")
   }
 `;
 

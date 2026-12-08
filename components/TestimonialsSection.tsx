@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence, Variants } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { testimonials, Testimonial } from "@/data/testimonials";
 
 export type { Testimonial };
@@ -34,11 +34,20 @@ export default function TestimonialsSection({
 }: TestimonialsSectionProps) {
   const displayItems = items || testimonials;
   
-  const [carouselItems, setCarouselItems] = useState(() => 
+  const [carouselItems, setCarouselItems] = useState(() =>
     displayItems.map((item, i) => ({ ...item, uniqueKey: i }))
   );
+  const [prevItems, setPrevItems] = useState(items);
   const [direction, setDirection] = useState(1);
-  const nextKey = useRef(displayItems.length);
+  const [isPaused, setIsPaused] = useState(false);
+  const nextKey = useRef(1000);
+
+  if (items !== prevItems) {
+    setPrevItems(items);
+    if (items && items.length > 0) {
+      setCarouselItems(items.map((item, i) => ({ ...item, uniqueKey: i })));
+    }
+  }
 
   const handleNext = () => {
     setDirection(1);
@@ -60,22 +69,23 @@ export default function TestimonialsSection({
     });
   };
 
-  // Auto-play functionality
+  // Auto-play functionality with pause on hover/focus
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(handleNext, 6000);
     return () => clearInterval(timer);
-  }, []);
-
-  // Sync state if items prop updates
-  useEffect(() => {
-    if (items && items.length > 0) {
-      setCarouselItems(items.map((item, i) => ({ ...item, uniqueKey: i })));
-      nextKey.current = items.length;
-    }
-  }, [items]);
+  }, [isPaused]);
 
   return (
-    <section id="reviews" className="flex flex-col justify-center py-12 sm:py-16 lg:py-16 bg-white border-b border-stone-200 overflow-hidden relative">
+    <section
+      id="reviews"
+      aria-label="Testimonials and reviews"
+      className="flex flex-col justify-center py-12 sm:py-16 lg:py-16 bg-white border-b border-stone-200 overflow-hidden relative"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       <div className="max-w-7xl mx-auto px-4 md:px-12 w-full my-auto relative">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 text-[#735B25] text-xs font-bold uppercase tracking-[0.14em] mb-1.5">
@@ -88,33 +98,38 @@ export default function TestimonialsSection({
           </h2>
           <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
             Here is what dairy businesses, feed mill operators, and procurement
-            heads say about partnering with Manav Canvassers.
+            heads say about partnering with Manav Canvassing.
           </p>
         </div>
 
         {/* Carousel Container */}
-        <div className="relative">
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Customer testimonials"
+          className="relative"
+        >
           {/* Arrow Buttons (Desktop/Tablet) */}
           <div className="absolute top-1/2 -left-2 sm:-left-6 -translate-y-1/2 z-10 hidden sm:block">
             <button 
               onClick={handlePrev} 
-              className="w-10 h-10 sm:w-12 sm:h-12 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] hover:shadow-md transition-all shadow-sm"
+              className="w-10 h-10 sm:w-12 sm:h-12 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[#0B251B] transition-all shadow-sm cursor-pointer"
               aria-label="Previous testimonial"
             >
-              <span className="material-symbols-outlined text-xl sm:text-2xl">chevron_left</span>
+              <span className="material-symbols-outlined text-xl sm:text-2xl" aria-hidden="true">chevron_left</span>
             </button>
           </div>
           <div className="absolute top-1/2 -right-2 sm:-right-6 -translate-y-1/2 z-10 hidden sm:block">
             <button 
               onClick={handleNext} 
-              className="w-10 h-10 sm:w-12 sm:h-12 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] hover:shadow-md transition-all shadow-sm"
+              className="w-10 h-10 sm:w-12 sm:h-12 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[#0B251B] transition-all shadow-sm cursor-pointer"
               aria-label="Next testimonial"
             >
-              <span className="material-symbols-outlined text-xl sm:text-2xl">chevron_right</span>
+              <span className="material-symbols-outlined text-xl sm:text-2xl" aria-hidden="true">chevron_right</span>
             </button>
           </div>
 
-          <div className="overflow-hidden py-4 -my-4 sm:px-2 sm:-mx-2">
+          <div className="overflow-hidden py-4 -my-4 sm:px-2 sm:-mx-2" aria-live="polite">
             <motion.div className="flex gap-4 sm:gap-6 w-full relative">
               <AnimatePresence mode="popLayout" custom={direction}>
                 {carouselItems.map((item) => (
@@ -133,6 +148,7 @@ export default function TestimonialsSection({
                       <span
                         className="material-symbols-outlined text-2xl mb-2 block"
                         style={{ color: "#C8A96B", fontVariationSettings: "'FILL' 0" }}
+                        aria-hidden="true"
                       >
                         format_quote
                       </span>
@@ -142,7 +158,7 @@ export default function TestimonialsSection({
                     </div>
 
                     <div className="pt-3.5 border-t border-stone-200/80 flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#0B251B] text-[#C8A96B] font-serif font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+                      <div className="w-9 h-9 rounded-full bg-[#0B251B] text-[#C8A96B] font-serif font-bold text-sm flex items-center justify-center shrink-0 shadow-xs" aria-hidden="true">
                         {item.name.charAt(0)}
                       </div>
                       <div>
@@ -162,17 +178,17 @@ export default function TestimonialsSection({
           <div className="flex sm:hidden justify-center gap-4 mt-6">
             <button 
               onClick={handlePrev} 
-              className="w-10 h-10 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] shadow-sm"
+              className="w-10 h-10 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] focus-visible:outline-2 focus-visible:outline-[#0B251B] shadow-sm cursor-pointer"
               aria-label="Previous testimonial"
             >
-              <span className="material-symbols-outlined text-xl">chevron_left</span>
+              <span className="material-symbols-outlined text-xl" aria-hidden="true">chevron_left</span>
             </button>
             <button 
               onClick={handleNext} 
-              className="w-10 h-10 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] shadow-sm"
+              className="w-10 h-10 bg-white border border-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-[#0B251B] hover:border-[#0B251B] focus-visible:outline-2 focus-visible:outline-[#0B251B] shadow-sm cursor-pointer"
               aria-label="Next testimonial"
             >
-              <span className="material-symbols-outlined text-xl">chevron_right</span>
+              <span className="material-symbols-outlined text-xl" aria-hidden="true">chevron_right</span>
             </button>
           </div>
         </div>
