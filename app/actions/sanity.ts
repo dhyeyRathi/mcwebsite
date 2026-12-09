@@ -405,16 +405,16 @@ export async function getSiteSettingsAction(): Promise<SiteSettingsData> {
           settings.contacts?.length
             ? settings.contacts
             : settings.brokers?.length
-            ? settings.brokers
-            : DEFAULT_SITE_SETTINGS.contacts;
+              ? settings.brokers
+              : DEFAULT_SITE_SETTINGS.contacts;
 
         const contactsList: ContactPerson[] = rawContacts.map((c) => {
           const numbers =
             Array.isArray(c.contactNumbers) && c.contactNumbers.length > 0
               ? c.contactNumbers
               : Array.isArray(c.phones) && c.phones.length > 0
-              ? c.phones
-              : [];
+                ? c.phones
+                : [];
           return {
             name: c.name || "Contact",
             role: c.role || "",
