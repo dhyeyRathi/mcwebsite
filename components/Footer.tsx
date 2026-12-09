@@ -222,10 +222,13 @@ export default function Footer({ siteSettings }: FooterProps) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-400">
+      <div className="max-w-7xl mx-auto px-4 md:px-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-stone-400">
         <p>© {currentYear} Manav Canvassing. All rights reserved.</p>
         <p className="text-[#C8A96B] font-semibold text-center">
           Quality Feed. Healthy Livestock. Better Tomorrow.
+        </p>
+        <p className="text-[11px] text-stone-400/80">
+          Made with <span aria-label="love">❤️</span> by Dhyey Rathi
         </p>
       </div>
     </motion.footer>
