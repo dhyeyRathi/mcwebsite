@@ -27,12 +27,12 @@ export default async function CustomersPage() {
   ]);
 
   return (
-    <div className="w-full font-sans antialiased selection:bg-secondary-container selection:text-on-secondary-container bg-background">
+    <div className="w-full font-sans antialiased selection:bg-secondary-container selection:text-on-secondary-container bg-white">
       <JsonLd data={getBreadcrumbSchema(breadcrumbs)} />
       <Header siteSettings={siteSettings} />
-      <main id="main-content" className="pt-20">
+      <main id="main-content">
         {/* Page Hero */}
-        <section className="relative w-full h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden bg-[#002518]">
+        <section className="relative w-full h-auto max-h-screen pt-24 pb-12 sm:pt-28 sm:pb-16 flex items-center justify-center overflow-hidden bg-[#002518]">
           <div className="absolute inset-0 z-0">
             <Image
               src="/assets/hero/hero2.jpg"
@@ -54,7 +54,7 @@ export default async function CustomersPage() {
         </section>
 
         {/* Introduction */}
-        <section className="py-16 sm:py-24 bg-white border-b border-stone-200">
+        <section className="h-auto max-h-screen py-12 sm:py-14 bg-white border-b border-stone-200">
           <div className="max-w-4xl mx-auto px-4 md:px-12 w-full text-center">
             <div className="inline-flex items-center gap-2 text-[#735B25] text-xs font-bold uppercase tracking-[0.14em] mb-4">
               <span className="w-5 h-[2px] bg-[#735B25]" />
@@ -65,31 +65,31 @@ export default async function CustomersPage() {
               Strong Market Connections
             </h2>
             <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-              The cattle-feed market depends on strong connections between suppliers, manufacturers, traders, distributors and buyers. Manav Canvassing works as a bridge between these participants, helping businesses find suitable sourcing opportunities and build dependable commercial relationships.
+              The livestock feed trade depends on reliable links between millers, suppliers, traders, distributors, and farms. Manav Canvassing connects buyers and sellers across regions so every business can find dependable supply and fair daily rates.
             </p>
           </div>
         </section>
 
         {/* Customer Segments */}
-        <section className="py-16 sm:py-24 bg-surface-container-low border-b border-stone-200">
+        <section className="h-auto lg:max-h-screen py-10 sm:py-12 bg-surface-container-low border-b border-stone-200">
           <div className="max-w-7xl mx-auto px-4 md:px-12 w-full">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {[
-                { icon: "agriculture", title: "Dairy Businesses", desc: "Supporting dairy businesses with access to high-protein cattle-feed ingredients and verified sourcing opportunities." },
-                { icon: "factory", title: "Feed Manufacturers", desc: "Connecting compound feed manufacturers with bulk raw materials, DDGS, and oilseed cakes with guaranteed specifications." },
-                { icon: "handshake", title: "Feed Traders", desc: "Helping traders find active buying and selling lots across major mandis and processing hubs nationwide." },
-                { icon: "local_shipping", title: "Distributors & Wholesalers", desc: "Supplying bulk volumes with scheduled mill-gate truck and rail dispatch for uninterrupted regional distribution." },
-                { icon: "pets", title: "Livestock Businesses", desc: "Helping livestock and cattle farms source tailored feed formulations meeting nutritional and budget criteria." },
-                { icon: "store", title: "Commercial Buyers", desc: "Assisting institutional buyers with seasonal price hedging, forward contracts, and bulk commodity procurement." }
+                { icon: "agriculture", title: "Dairy Businesses", desc: "Helping dairies source protein-rich cattle feed ingredients with steady quality and reliable supply." },
+                { icon: "factory", title: "Feed Manufacturers", desc: "Supplying bulk raw materials, DDGS, and oilseed DOCs to compound feed mills with clear lab specs." },
+                { icon: "handshake", title: "Feed Traders", desc: "Helping mandi and regional traders source active buying and selling lots across major producing hubs." },
+                { icon: "local_shipping", title: "Distributors & Wholesalers", desc: "Handling bulk volumes with timely truck and rail dispatch from mills for smooth distribution." },
+                { icon: "pets", title: "Livestock Businesses", desc: "Helping cattle, buffalo, poultry, pig, goat, and sheep farms source ingredients suited to their feed rations." },
+                { icon: "store", title: "Commercial Buyers", desc: "Assisting large buyers with advance bookings, steady pricing, and regular bulk procurement." }
               ].map((item, i) => (
-                <div key={i} className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-stone-200 hover:shadow-md transition-all hover:-translate-y-1 duration-300 group">
-                  <div className="w-14 h-14 bg-primary-container text-on-primary-container rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                    <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
+                <div key={i} className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-stone-200 hover:shadow-md transition-all hover:-translate-y-1 duration-300 group">
+                  <div className="w-12 h-12 bg-primary-container text-on-primary-container rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
                       {item.icon}
                     </span>
                   </div>
-                  <h3 className="text-[#0B251B] font-bold text-xl mb-3">{item.title}</h3>
-                  <p className="text-stone-600 text-sm leading-relaxed">{item.desc}</p>
+                  <h3 className="text-[#0B251B] font-bold text-lg mb-2">{item.title}</h3>
+                  <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>

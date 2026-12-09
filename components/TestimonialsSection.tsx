@@ -80,7 +80,7 @@ export default function TestimonialsSection({
     <section
       id="reviews"
       aria-label="Testimonials and reviews"
-      className="flex flex-col justify-center py-12 sm:py-16 lg:py-16 bg-white border-b border-stone-200 overflow-hidden relative"
+      className="h-auto lg:max-h-screen flex flex-col justify-center py-12 sm:py-14 bg-white border-b border-stone-200 overflow-hidden relative"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -94,11 +94,10 @@ export default function TestimonialsSection({
             <span className="w-5 h-[2px] bg-[#735B25]" />
           </div>
           <h2 className="text-[#0B251B] font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-bold tracking-tight mb-2">
-            Trusted by Industry Leaders
+            What Our Trade Partners Say
           </h2>
           <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-            Here is what dairy businesses, feed mill operators, and procurement
-            heads say about partnering with Manav Canvassing.
+            Feedback from dairy farms, feed mill operators, and procurement buyers who source through our Vadodara desk.
           </p>
         </div>
 

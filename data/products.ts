@@ -47,7 +47,7 @@ export const allProducts: ProductItem[] = [
     shortDescription:
       "Nutrient-rich maize germ fraction with high oil content for energy-dense feed formulations.",
     description:
-      "Maize Germs are the oil-rich germ fraction separated during corn wet-milling. Valued for their high fat and energy content, they serve as a cost-effective energy booster in dairy, poultry, and livestock feed rations. Rich in linoleic acid and Vitamin E, maize germs improve feed palatability and support healthy animal growth.",
+      "Maize Germs are the oil-rich germ fraction separated during corn wet-milling. High in fat and metabolizable energy, they serve as an economical energy ingredient in dairy, poultry, and livestock feed rations. With natural linoleic acid and Vitamin E, maize germs also improve palatability and support healthy weight gain.",
     image: "/assets/products/maize-germs.png",
     alt: "Maize Germs cattle feed ingredient by Manav Canvassing",
     tags: ["High Energy", "Oil Rich", "Maize Derived"],
@@ -146,7 +146,7 @@ export const allProducts: ProductItem[] = [
     title: "Maize DDGS",
     category: "Maize or Corn Products",
     shortDescription:
-      "High-protein dried distillers grains with solubles — the go-to ethanol co-product for cattle feed.",
+      "High-protein dried distillers grains with solubles, a widely used ethanol co-product for cattle feed.",
     description:
       "Maize DDGS (Distillers' Dried Grains with Solubles) is a premium co-product of the ethanol industry, created during the fermentation of maize. Once ethanol is extracted, the remaining nutrients are concentrated, dried, and processed into a consistent, nutrient-dense raw material trusted by feed manufacturers across India. Rich in bypass protein, fibre, fat, and essential minerals, Maize DDGS reduces dependence on multiple raw materials while maintaining formulation quality.",
     image: "/assets/products/maize-ddgs.png",
@@ -173,7 +173,7 @@ export const allProducts: ProductItem[] = [
     title: "Maize DOC",
     category: "Maize or Corn Products",
     shortDescription:
-      "De-oiled maize cake — low-fat, protein-rich residue after oil extraction from maize.",
+      "De-oiled maize cake: a low-fat, protein-rich residue remaining after oil extraction from maize.",
     description:
       "Maize DOC (De-Oiled Cake) is the residual meal obtained after solvent extraction of oil from maize cake. With its low fat content and moderate protein, it serves as a reliable and affordable protein source in compound cattle-feed formulations. Its consistent quality and availability make it a staple ingredient for feed millers across India.",
     image: "/assets/products/maize-doc.png",
@@ -226,7 +226,7 @@ export const allProducts: ProductItem[] = [
     shortDescription:
       "Traditional maize by-product combining bran, germ, and endosperm for balanced livestock nutrition.",
     description:
-      "Maize Chuni, also known as Hominy Feed, is a by-product of maize dry-milling that includes a mix of bran, broken endosperm, and germ fragments. It is a cost-effective, energy-dense ingredient widely used in traditional livestock feed formulations across India, particularly favored in dairy cattle and buffalo diets for its palatability and balanced nutritional profile.",
+      "Maize Chuni, also known as Hominy Feed, is a by-product of maize dry-milling made up of bran, broken endosperm, and germ pieces. It is an economical, energy-dense ingredient widely used in everyday cattle feed mixes across India, especially in dairy cow and buffalo diets.",
     image: "/assets/products/maize-chuni.png",
     alt: "Maize Chuni Hominy Feed by Manav Canvassing",
     tags: ["Traditional Feed", "Cost Effective", "Dairy Favorite"],
@@ -276,9 +276,9 @@ export const allProducts: ProductItem[] = [
     title: "Rice DDGS",
     category: "Rice Products",
     shortDescription:
-      "Protein-concentrated co-product of rice-based ethanol production for cost-effective feed formulation.",
+      "Protein-rich co-product of rice-based ethanol production used across commercial livestock and poultry feeds.",
     description:
-      "Rice DDGS (Distillers' Dried Grains with Solubles) is a protein-concentrated by-product of rice-based ethanol production. Supplied as a cost-effective, high-performance alternative to conventional protein sources, it is used across poultry, cattle, swine, and aquafeed formulations. Its naturally high bypass protein content makes it particularly valuable in dairy cattle diets.",
+      "Rice DDGS (Distillers' Dried Grains with Solubles) is a high-protein co-product from rice ethanol distilleries. Used as a practical, affordable protein source in poultry, cattle, swine, and aquafeed rations, it also supplies valuable bypass protein for milking dairy animals.",
     image: "/assets/products/rice-ddgs.png",
     alt: "Rice DDGS cattle feed ingredient by Manav Canvassing",
     tags: ["High Protein", "Bypass Protein", "Ethanol Co-Product", "Featured"],
@@ -320,7 +320,7 @@ export const allProducts: ProductItem[] = [
     appearance: "Fine cream-colored to off-white powder",
     packaging: "50 kg PP bags or bulk",
     shelfLife: "2–4 months (fresh use recommended due to oil content)",
-    storageInstructions: "Store in cool, dry conditions. Use promptly — high oil content causes rancidity if stored long.",
+    storageInstructions: "Store in cool, dry conditions. Use promptly, as high oil content can cause rancidity if stored too long.",
   },
   {
     id: "de-oiled-rice-bran",
@@ -379,7 +379,7 @@ export const allProducts: ProductItem[] = [
     title: "GN Oil Cake",
     category: "Other Products",
     shortDescription:
-      "Expeller-pressed groundnut cake with residual oil — a premium protein and energy source.",
+      "Expeller-pressed groundnut cake with residual oil, supplying concentrated protein and energy.",
     description:
       "GN Oil Cake (Groundnut Oil Cake) is the solid residue remaining after mechanical pressing of groundnuts for oil. With significant residual oil content and high protein, it is one of the most palatable and nutritious oilseed cakes available. Widely used in dairy cattle and livestock diets, it enhances milk yield and supports muscular development.",
     image: "/assets/products/gn-oil-cake.png",
@@ -429,7 +429,7 @@ export const allProducts: ProductItem[] = [
     title: "Rapeseed DOC",
     category: "Other Products",
     shortDescription:
-      "Solvent-extracted rapeseed/mustard meal — a balanced protein source with glucosinolate control.",
+      "Solvent-extracted rapeseed and mustard meal offering balanced protein with controlled glucosinolate levels.",
     description:
       "Rapeseed DOC (De-Oiled Cake) is the residual meal obtained after solvent extraction of oil from rapeseed (mustard seed). It provides a well-balanced amino acid profile with a notable concentration of methionine and cysteine. Modern processing reduces glucosinolate levels, making it safe and effective in cattle, poultry, and swine diets.",
     image: "/assets/products/rapeseed-doc.png",
@@ -454,7 +454,7 @@ export const allProducts: ProductItem[] = [
     title: "Wheat Bran",
     category: "Other Products",
     shortDescription:
-      "Wheat-milling by-product rich in fibre and B-vitamins — a dairy cattle dietary staple.",
+      "Wheat-milling by-product rich in fibre and B-vitamins, widely used as a dairy cattle feed staple.",
     description:
       "Wheat Bran is the outer husk layer of the wheat kernel, removed during flour milling. It is one of the most widely used feed ingredients in India, valued for its high dietary fibre, B-vitamin content, and laxative properties that promote healthy digestion in cattle. It is a staple in dairy rations, buffalo diets, and compound feed formulations.",
     image: "/assets/products/wheat-bran.png",
@@ -481,7 +481,7 @@ export const allProducts: ProductItem[] = [
     shortDescription:
       "Ready-to-use compressed pellet feed for balanced, hassle-free livestock nutrition.",
     description:
-      "Pellet Feed is a ready-to-use, complete or supplementary feed in compressed pellet form. It combines multiple raw materials — protein meals, energy sources, minerals, and vitamins — into a uniform, dust-free pellet that ensures every bite delivers balanced nutrition. Pelleting improves feed conversion ratio, reduces wastage, and simplifies feeding management for dairy farms and livestock operations.",
+      "Pellet Feed is a ready-to-use, complete or supplementary feed in compressed pellet form. It blends protein meals, energy ingredients, minerals, and vitamins into a uniform, low-dust pellet so animals cannot sort individual ingredients. Pelleting improves feed conversion, reduces wastage, and makes daily ration management easier on dairy farms.",
     image: "/assets/products/pellet-feed.png",
     alt: "Pellet Feed cattle feed by Manav Canvassing",
     tags: ["Complete Feed", "Ready To Use", "Dust Free"],
@@ -529,7 +529,7 @@ export const allProducts: ProductItem[] = [
     title: "Soya Hulls",
     category: "Other Products",
     shortDescription:
-      "Soybean seed coat — a highly digestible fibre source for ruminant diets.",
+      "Soybean seed coat providing a highly digestible fibre ingredient for ruminant diets.",
     description:
       "Soya Hulls are the outer seed coat of soybeans, removed during processing. Despite their high fibre content, soya hulls are remarkably digestible (over 90% NDF digestibility), making them an excellent forage extender and energy source in dairy cattle diets. They can partially replace both forages and concentrates, offering flexibility in ration balancing.",
     image: "/assets/products/soya-hulls.png",
@@ -547,19 +547,19 @@ export const allProducts: ProductItem[] = [
     appearance: "Light tan flakes",
     packaging: "50 kg PP bags or bulk",
     shelfLife: "6–12 months in dry conditions",
-    storageInstructions: "Store in dry, pest-free area. Hulls can absorb moisture — keep sealed.",
+    storageInstructions: "Store in dry, pest-free area. Keep bags sealed because hulls absorb moisture easily.",
   },
   {
     id: "soya-doc",
     title: "Soya DOC",
     category: "Other Products",
     shortDescription:
-      "The gold standard of plant protein — solvent-extracted soybean meal for all livestock species.",
+      "High-protein solvent-extracted soybean meal widely used across dairy, poultry, and compound livestock rations.",
     description:
-      "Soya DOC (Soybean De-Oiled Cake / Soybean Meal) is the most widely traded and utilized plant protein source in the global animal feed industry. With crude protein of 46–48% and an excellent amino acid profile rich in lysine, it serves as the benchmark against which all other protein meals are measured. Suitable for all livestock species, it is the cornerstone of modern feed formulation.",
+      "Soya DOC (Soybean De-Oiled Cake / Soybean Meal) is one of the most widely traded plant protein ingredients in commercial animal feed. With 46–48% crude protein and a balanced amino acid profile rich in lysine, feed formulators rely on it as a core protein base across dairy, poultry, and aquaculture rations.",
     image: "/assets/products/soya-doc.png",
     alt: "Soya DOC Soybean Meal cattle feed ingredient by Manav Canvassing",
-    tags: ["Gold Standard", "Highest Protein", "All Species"],
+    tags: ["Core Protein", "High Protein", "All Species"],
     featured: true,
     order: 8,
     specifications: [
@@ -567,7 +567,7 @@ export const allProducts: ProductItem[] = [
       { key: "Crude Fat", value: "≤1.5%", note: "Very low fat after solvent extraction" },
       { key: "Crude Fibre", value: "5–7%", note: "Moderate, well-tolerated fibre" },
       { key: "Moisture", value: "≤12%", note: "Standard safe moisture" },
-      { key: "Urease Activity", value: "≤0.3 pH rise", note: "Properly toasted — anti-nutritional factors destroyed" },
+      { key: "Urease Activity", value: "≤0.3 pH rise", note: "Properly toasted to reduce anti-nutritional factors" },
       { key: "Lysine", value: "2.8–3.0%", note: "Richest plant source of this essential amino acid" },
     ],
     applications: ["Poultry", "Dairy Cattle", "Swine", "Aquafeed", "Pet Food"],

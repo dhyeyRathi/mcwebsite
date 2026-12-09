@@ -81,7 +81,7 @@ async function main() {
   for (const prod of products) {
     const slug = prod.slug?.current;
     if (!slug) {
-      console.warn(`⚠️ Skipping ${prod._id} — missing slug`);
+      console.warn(`⚠️ Skipping ${prod._id}: missing slug`);
       continue;
     }
 

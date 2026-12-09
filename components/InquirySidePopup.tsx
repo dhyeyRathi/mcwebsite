@@ -3,10 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { SiteSettingsData } from "@/app/actions/sanity";
-
-const POPUP_REOPEN_INTERVAL_MS = 2 * 60 * 1000; // Re-open every 2 minutes on the site
 
 interface InquirySidePopupProps {
   siteSettings?: SiteSettingsData;
@@ -14,20 +12,10 @@ interface InquirySidePopupProps {
 
 export default function InquirySidePopup({ siteSettings }: InquirySidePopupProps) {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const isStudioRoute = pathname?.startsWith("/studio");
-
-  // Re-open the inquiry popup every 2 minutes after dismissal while the user stays on the site
-  useEffect(() => {
-    if (isStudioRoute || isOpen) return;
-
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, POPUP_REOPEN_INTERVAL_MS);
-
-    return () => clearTimeout(timer);
-  }, [isOpen, isStudioRoute]);
 
   // Allow dismissing with Escape key for keyboard accessibility
   useEffect(() => {
@@ -70,40 +58,40 @@ export default function InquirySidePopup({ siteSettings }: InquirySidePopupProps
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="fixed right-0 bottom-24 sm:bottom-28 z-40 w-[min(340px,calc(100vw-0.75rem))] max-h-[calc(100dvh-8rem)] overflow-y-auto no-scrollbar rounded-l-2xl bg-white shadow-2xl"
+            className="fixed right-0 bottom-24 sm:bottom-28 z-40 w-[min(204px,calc(100vw-0.75rem))] max-h-[calc(100dvh-7.5rem)] overflow-y-auto no-scrollbar rounded-l-2xl bg-white shadow-2xl"
           >
             {/* Brand Header Banner */}
-            <div className="bg-[#0B251B] text-white px-4 py-3.5 relative">
+            <div className="bg-[#0B251B] text-white px-3.5 py-3.5 relative">
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close inquiry popup"
-                className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C8A96B]"
+                className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C8A96B]"
               >
-                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                <span className="material-symbols-outlined text-sm" aria-hidden="true">
                   close
                 </span>
               </button>
 
-              <div className="flex items-center gap-1.5 text-[#C8A96B] text-[10px] font-bold uppercase tracking-[0.14em] mb-1 pr-7">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse" aria-hidden="true" />
-                {companyName} • Trade Desk
+              <div className="flex items-center gap-1.5 text-[#C8A96B] text-[9px] font-bold uppercase tracking-[0.12em] mb-1 pr-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse shrink-0" aria-hidden="true" />
+                <span className="truncate">{companyName}</span>
               </div>
-              <h2 className="font-serif text-base sm:text-lg font-bold leading-snug pr-7">
+              <h2 className="font-serif text-base font-bold leading-snug pr-5">
                 Have a Feed Requirement?
               </h2>
-              <p className="text-stone-300 text-[11px] leading-relaxed mt-1">
-                Enquire today for live mandi rates, bulk contracts &amp; {tagline.toLowerCase()}.
+              <p className="text-stone-300 text-[11px] leading-relaxed mt-1.5">
+                Get daily mandi rates, bulk lot quotes, and mill-gate dispatch support for {tagline.toLowerCase()}.
               </p>
             </div>
 
             {/* Popup Body: Contact, Email, WhatsApp & Connect */}
-            <div className="p-4 space-y-3">
+            <div className="p-3 space-y-2.5">
               {/* Direct Contacts */}
               {contacts.length > 0 && (
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#735B25] mb-1.5">
-                    Call Our Sourcing Desk
+                    Call Sourcing Desk
                   </p>
                   <div className="space-y-1.5">
                     {contacts.map((contact) => {
@@ -116,19 +104,17 @@ export default function InquirySidePopup({ siteSettings }: InquirySidePopupProps
                           key={contact.name}
                           href={`tel:${primaryPhone.replace(/\s+/g, "")}`}
                           aria-label={`Call ${contact.name} at ${primaryPhone}`}
-                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-stone-100/80 hover:bg-emerald-50 transition-colors group focus-visible:outline-2 focus-visible:outline-[#735B25]"
+                          className="flex flex-col items-start gap-0.5 px-2.5 py-2 rounded-lg bg-stone-100/80 hover:bg-emerald-50 transition-colors group focus-visible:outline-2 focus-visible:outline-[#735B25]"
                         >
-                          <div className="min-w-0">
-                            <p className="text-xs font-bold text-[#0B251B] truncate">
-                              {contact.name}
+                          <p className="text-xs font-bold text-[#0B251B] leading-tight">
+                            {contact.name}
+                          </p>
+                          {contact.role && (
+                            <p className="text-[10px] text-stone-500 leading-tight">
+                              {contact.role}
                             </p>
-                            {contact.role && (
-                              <p className="text-[10px] text-stone-500 truncate">
-                                {contact.role}
-                              </p>
-                            )}
-                          </div>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1B4D3E] group-hover:text-[#735B25] shrink-0">
+                          )}
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1B4D3E] group-hover:text-[#735B25] mt-0.5">
                             <span className="material-symbols-outlined text-xs" aria-hidden="true">
                               call
                             </span>
@@ -145,25 +131,21 @@ export default function InquirySidePopup({ siteSettings }: InquirySidePopupProps
               <a
                 href={`mailto:${email}?subject=${encodeURIComponent(`Trade Inquiry - ${companyName}`)}`}
                 aria-label={`Email ${companyName} at ${email}`}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-stone-100/80 hover:bg-stone-200/70 transition-colors group focus-visible:outline-2 focus-visible:outline-[#735B25]"
+                className="flex flex-col items-start gap-0.5 px-2.5 py-2 rounded-lg bg-stone-100/80 hover:bg-stone-200/70 transition-colors group focus-visible:outline-2 focus-visible:outline-[#735B25]"
               >
-                <span className="w-7 h-7 rounded-full bg-[#0B251B]/10 text-[#0B251B] flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-stone-500">
+                  <span className="material-symbols-outlined text-xs text-[#0B251B]" aria-hidden="true">
                     mail
                   </span>
+                  Email / RFQ
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-stone-500">
-                    Email Inquiry / RFQ
-                  </p>
-                  <p className="text-xs font-bold text-[#0B251B] group-hover:text-[#735B25] truncate transition-colors">
-                    {email}
-                  </p>
-                </div>
+                <p className="text-[11px] font-bold text-[#0B251B] group-hover:text-[#735B25] break-all transition-colors leading-snug">
+                  {email}
+                </p>
               </a>
 
               {/* WhatsApp & Connect Actions */}
-              <div className="grid grid-cols-2 gap-2 pt-0.5">
+              <div className="grid grid-cols-1 gap-2 pt-0.5">
                 <a
                   href={`https://wa.me/${cleanWhatsapp}?text=${whatsappText}`}
                   target="_blank"
@@ -208,9 +190,23 @@ export default function InquirySidePopup({ siteSettings }: InquirySidePopupProps
             aria-label="Open inquiry popup"
             className="fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-[#0B251B] hover:bg-[#173B2C] text-white rounded-l-xl px-2.5 py-3 shadow-lg flex flex-col items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C8A96B]"
           >
-            <span className="material-symbols-outlined text-base text-[#C8A96B]" aria-hidden="true">
+            <motion.span
+              className="material-symbols-outlined text-base text-[#C8A96B] inline-block"
+              aria-hidden="true"
+              animate={
+                shouldReduceMotion
+                  ? undefined
+                  : { rotate: [0, -18, 18, -14, 14, -8, 8, 0] }
+              }
+              transition={{
+                duration: 0.55,
+                repeat: Infinity,
+                repeatDelay: 2.45,
+                ease: "easeInOut",
+              }}
+            >
               support_agent
-            </span>
+            </motion.span>
             <span className="text-[10px] font-bold uppercase tracking-widest [writing-mode:vertical-rl] rotate-180">
               Enquire Now
             </span>

@@ -57,7 +57,7 @@ const products: ProductDefinition[] = [
     order: 1,
     featured: false,
     shortDescription: "Nutrient-rich maize germ fraction with high oil content for energy-dense feed formulations.",
-    description: "Maize Germs are the oil-rich germ fraction separated during corn wet-milling. Valued for their high fat and energy content, they serve as a cost-effective energy booster in dairy, poultry, and livestock feed rations. Rich in linoleic acid and Vitamin E, maize germs improve feed palatability and support healthy animal growth.",
+    description: "Maize Germs are the oil-rich germ fraction separated during corn wet-milling. High in fat and energy, they serve as an economical energy ingredient in dairy, poultry, and livestock feed rations. With natural linoleic acid and Vitamin E, maize germs also improve palatability and support healthy weight gain.",
     tags: ["High Energy", "Oil Rich", "Maize Derived", "Linoleic Acid"],
     specifications: [
       { key: "Crude Fat/Oil", value: "18–22%", note: "Superior energy density for lactating cattle and poultry" },
@@ -76,7 +76,7 @@ const products: ProductDefinition[] = [
     comparisonTable: [
       { parameter: "Energy Density", thisProduct: "High caloric density from 18–22% natural corn oil", traditional: "Requires added supplemental vegetable oil or tallow" },
       { parameter: "Palatability", thisProduct: "Naturally appealing sweet corn flavor promotes high feed intake", traditional: "Often requires molasses or artificial flavor masking" },
-      { parameter: "Formulation Cost", thisProduct: "Cost-effective co-product replacing expensive fats and oil meals", traditional: "Higher cost per unit of metabolizable energy" },
+      { parameter: "Formulation Cost", thisProduct: "Economical co-product replacing expensive fats and oil meals", traditional: "Higher cost per unit of metabolizable energy" },
       { parameter: "Digestibility", thisProduct: "Over 85% nutrient digestibility with minimal indigestible fibre", traditional: "Variable digestibility depending on source quality" },
     ],
     appearance: "Golden yellow flakes and granules with pleasant roasted corn aroma",
@@ -216,7 +216,7 @@ const products: ProductDefinition[] = [
     category: "Maize or Corn Products",
     order: 5,
     featured: true,
-    shortDescription: "High-protein dried distillers grains with solubles — the go-to ethanol co-product for cattle feed.",
+    shortDescription: "High-protein dried distillers grains with solubles, a widely used ethanol co-product for cattle feed.",
     description: "Maize DDGS (Distillers' Dried Grains with Solubles) is a premium co-product of the ethanol industry, created during the fermentation of maize. Once ethanol is extracted, the remaining nutrients are concentrated, dried, and processed into a consistent, nutrient-dense raw material trusted by feed manufacturers across India. Rich in bypass protein, fibre, fat, and essential minerals, Maize DDGS reduces dependence on multiple raw materials while maintaining formulation quality.",
     tags: ["High Protein", "Energy Rich", "Ethanol Co-Product", "Bypass Protein", "Featured"],
     specifications: [
@@ -231,7 +231,7 @@ const products: ProductDefinition[] = [
     benefits: [
       { title: "Superior Bypass Protein", description: "Naturally high in rumen undegradable protein (RUP) which bypasses the rumen for direct absorption, boosting milk yield." },
       { title: "Dual Protein + Energy", description: "Combines 28–32% protein with 8–12% oil, reducing the need for separate fat and protein supplementation." },
-      { title: "Cost-Effective Soya Replacement", description: "Proven alternative that allows feed manufacturers to replace 20–30% of costly Soya DOC without performance drop." },
+      { title: "Economical Soya Replacement", description: "Proven alternative that allows feed manufacturers to replace 20–30% of costly Soya DOC without performance drop." },
       { title: "High Palatability & Low Wastage", description: "Pleasant roasted cereal aroma ensures enthusiastic bunk consumption and minimizes feed rejection." },
     ],
     comparisonTable: [
@@ -257,7 +257,7 @@ const products: ProductDefinition[] = [
     category: "Maize or Corn Products",
     order: 6,
     featured: true,
-    shortDescription: "De-oiled maize cake — low-fat, protein-rich residue after oil extraction from maize.",
+    shortDescription: "De-oiled maize cake: a low-fat, protein-rich residue remaining after oil extraction from maize.",
     description: "Maize DOC (De-Oiled Cake) is the residual meal obtained after solvent extraction of oil from maize cake. With its low fat content and moderate protein, it serves as a reliable and affordable protein source in compound cattle-feed formulations. Its consistent quality and year-round availability make it a staple ingredient for feed millers across India.",
     tags: ["De-Oiled Cake", "Low Fat", "Affordable Protein", "Compound Feed", "Featured"],
     specifications: [
@@ -338,7 +338,7 @@ const products: ProductDefinition[] = [
     order: 8,
     featured: false,
     shortDescription: "Traditional maize by-product combining bran, germ, and endosperm for balanced livestock nutrition.",
-    description: "Maize Chuni, also known as Hominy Feed, is a by-product of maize dry-milling that includes a mix of bran, broken endosperm, and germ fragments. It is a cost-effective, energy-dense ingredient widely used in traditional livestock feed formulations across India, particularly favored in dairy cattle and buffalo diets for its palatability and balanced nutritional profile.",
+    description: "Maize Chuni, also known as Hominy Feed, is a by-product of maize dry-milling made up of bran, broken endosperm, and germ pieces. It is an economical, energy-dense ingredient widely used in everyday cattle feed mixes across India, especially in dairy cow and buffalo diets.",
     tags: ["Traditional Feed", "Cost Effective", "Dairy Favorite", "Hominy Feed"],
     specifications: [
       { key: "Crude Protein", value: "10–12%", note: "Well-balanced protein for general herd maintenance" },
@@ -356,7 +356,7 @@ const products: ProductDefinition[] = [
     ],
     comparisonTable: [
       { parameter: "Whole-Grain Nutrients", thisProduct: "Naturally combines bran, germ, and endosperm in one balanced meal", traditional: "Single fractions require blending multiple separate ingredients" },
-      { parameter: "Cost-Effectiveness", thisProduct: "Significantly cheaper per ton than whole grain corn", traditional: "Whole maize grain commands full commodity spot premiums" },
+      { parameter: "Ration Value", thisProduct: "Significantly cheaper per ton than whole grain corn", traditional: "Whole maize grain commands full commodity spot premiums" },
       { parameter: "Milk Fat Response", thisProduct: "4–6% germ oil + fibre stimulates butterfat synthesis in dairy cattle", traditional: "Low-fat meals contribute protein without fat-boosting oils" },
       { parameter: "Ease of Feeding", thisProduct: "Ready to mix directly into traditional daily cattle feed rations", traditional: "Whole grains require on-farm crushing or soaking" },
     ],
@@ -421,8 +421,8 @@ const products: ProductDefinition[] = [
     category: "Rice Products",
     order: 1,
     featured: true,
-    shortDescription: "Protein-concentrated co-product of rice-based ethanol production for cost-effective feed formulation.",
-    description: "Rice DDGS (Distillers' Dried Grains with Solubles) is a protein-concentrated by-product of rice-based ethanol production. Supplied as a cost-effective, high-performance alternative to conventional protein sources, it delivers 40–45% crude protein across poultry, cattle, swine, and aquafeed formulations. Its naturally high bypass protein content makes it particularly valuable in dairy cattle diets.",
+    shortDescription: "Protein-rich co-product of rice-based ethanol production for commercial feed formulation.",
+    description: "Rice DDGS (Distillers' Dried Grains with Solubles) is a protein-rich by-product of rice-based ethanol production. Used as an economical protein alternative across poultry, cattle, swine, and aquafeed rations, it delivers 40–45% crude protein with naturally high bypass protein useful for dairy cattle.",
     tags: ["High Protein", "Bypass Protein", "Ethanol Co-Product", "Poultry & Dairy", "Featured"],
     specifications: [
       { key: "Crude Protein", value: "40–45%", note: "Premium vegetable protein with strong rumen bypass value" },
@@ -439,7 +439,7 @@ const products: ProductDefinition[] = [
       { title: "Pleasant Cereal Aroma", description: "Natural fermentation aroma enhances feed palatability and encourages active bunk consumption." },
     ],
     comparisonTable: [
-      { parameter: "Cost-Effectiveness", thisProduct: "Highly affordable alternative to Soya DOC, stabilizing formulation costs", traditional: "Soya DOC commands high market premiums, driving up feed expense" },
+      { parameter: "Ration Economy", thisProduct: "More affordable than Soya DOC, keeping feed formulation costs steady", traditional: "Soya DOC commands high market premiums, driving up feed expense" },
       { parameter: "Bypass Protein (RUP)", thisProduct: "Naturally high rumen bypass delivers amino acids directly to the small intestine", traditional: "Conventional protein meals break down heavily in the rumen" },
       { parameter: "Metabolizable Energy", thisProduct: "Higher metabolic energy per kg than standard protein meals", traditional: "Low-fat de-oiled meals provide limited energy contribution" },
       { parameter: "Aflatoxin Risk", thisProduct: "Controlled thermal drying and fermentation limit mycotoxin risks", traditional: "Groundnut and traditional cakes carry higher aflatoxin susceptibility" },
@@ -522,7 +522,7 @@ const products: ProductDefinition[] = [
       { parameter: "Shelf Life & Rancidity", thisProduct: "Under 1.5% fat prevents rancidity, lasting 12 months safely", traditional: "Raw rice bran turns rancid within 3–4 weeks in Indian summers" },
       { parameter: "Market Availability", thisProduct: "Consistently available year-round across all major milling clusters", traditional: "Seasonal ingredients fluctuate heavily in availability and price" },
       { parameter: "Handling in Mills", thisProduct: "Dry, free-flowing meal moves smoothly through bin unloaders", traditional: "Sticky high-oil meals cause bridging in storage silos" },
-      { parameter: "Cost-Effectiveness", thisProduct: "One of the most competitive cost-per-ton ingredients in feed milling", traditional: "Premium grains cost 50–100% more per ton" },
+      { parameter: "Ration Economy", thisProduct: "One of the most economical ingredients per ton in feed milling", traditional: "Premium grains cost 50–100% more per ton" },
     ],
     appearance: "Light brown flakes and uniform fine meal",
     packaging: "50 kg PP woven bags or bulk loose truck dispatch",
@@ -585,7 +585,7 @@ const products: ProductDefinition[] = [
     category: "Other Products",
     order: 1,
     featured: false,
-    shortDescription: "Expeller-pressed groundnut cake with residual oil — a premium protein and energy source.",
+    shortDescription: "Expeller-pressed groundnut cake with residual oil, supplying concentrated protein and energy.",
     description: "GN Oil Cake (Groundnut Oil Cake) is the solid residue remaining after mechanical pressing of groundnuts for oil. With significant residual oil content (6–8%) and 40–45% protein, it is one of the most palatable and nutritious oilseed cakes available in India. Widely used in dairy cattle and livestock diets, it enhances milk yield and supports muscular development.",
     tags: ["Premium Protein", "Oil Rich", "Dairy Favorite", "Groundnut Cake", "Expeller Pressed"],
     specifications: [
@@ -604,7 +604,7 @@ const products: ProductDefinition[] = [
     ],
     comparisonTable: [
       { parameter: "Natural Lipid Energy", thisProduct: "6–8% intact peanut oil provides dense metabolizable calories", traditional: "Solvent de-oiled cakes contain under 1.5% residual oil" },
-      { parameter: "Dairy Herd Acceptance", thisProduct: "Nutty roasted peanut aroma delivers unmatched palatability", traditional: "Bland or bitter meals often require molasses masking" },
+      { parameter: "Dairy Herd Acceptance", thisProduct: "Roasted peanut aroma gives high feed palatability", traditional: "Bland or bitter meals often require molasses masking" },
       { parameter: "Milk Fat Synthesis", thisProduct: "Peanut fatty acids directly support butterfat percentage in dairy cows", traditional: "Low-fat meals contribute protein without fat-boosting lipids" },
       { parameter: "Processing", thisProduct: "Pure mechanical expeller press, 100% chemical solvent-free", traditional: "Solvent meals utilize chemical hexane extraction" },
     ],
@@ -637,7 +637,7 @@ const products: ProductDefinition[] = [
     ],
     applications: ["Compound Cattle Feed Mills", "Commercial Poultry Diets", "Aquafeed Formulations", "Concentrate Feeds"],
     benefits: [
-      { title: "45–48% Concentrated Protein", description: "Rivals soybean meal in protein content, offering a cost-effective domestic alternative." },
+      { title: "45–48% Concentrated Protein", description: "Matches soybean meal protein levels while offering an economical domestic option." },
       { title: "Exceptional Shelf Life", description: "Solvent extraction strips perishable oils, allowing safe storage without rancidity risks." },
       { title: "Clean Fine Meal Texture", description: "Flows smoothly in commercial feed mill batching systems and blends uniformly." },
       { title: "Tested for Safety", description: "Quality-checked for moisture and aflatoxin parameters to meet strict feed safety standards." },
@@ -665,8 +665,8 @@ const products: ProductDefinition[] = [
     category: "Other Products",
     order: 3,
     featured: false,
-    shortDescription: "Solvent-extracted rapeseed/mustard meal — a balanced protein source with glucosinolate control.",
-    description: "Rapeseed DOC (Mustard De-Oiled Cake) is the residual meal obtained after solvent extraction of oil from rapeseed and mustard seeds. It provides 35–38% crude protein with an exceptional amino acid profile rich in methionine and cysteine. Modern processing controls glucosinolate levels, making it safe and cost-effective across cattle, poultry, and swine diets.",
+    shortDescription: "Solvent-extracted rapeseed and mustard meal offering balanced protein with controlled glucosinolate levels.",
+    description: "Rapeseed DOC (Mustard De-Oiled Cake) is the residual meal obtained after solvent extraction of oil from rapeseed and mustard seeds. It provides 35–38% crude protein with a strong amino acid profile rich in methionine and cysteine. Heat processing keeps glucosinolate levels safe across cattle, poultry, and swine diets.",
     tags: ["Balanced Amino Acids", "Oilseed Derived", "Methionine Source", "Mustard DOC", "Cost Effective"],
     specifications: [
       { key: "Crude Protein", value: "35–38%", note: "Rich in sulphur amino acids (methionine and cysteine)" },
@@ -705,7 +705,7 @@ const products: ProductDefinition[] = [
     category: "Other Products",
     order: 4,
     featured: false,
-    shortDescription: "Wheat-milling by-product rich in fibre and B-vitamins — a dairy cattle dietary staple.",
+    shortDescription: "Wheat-milling by-product rich in fibre and B-vitamins, widely used as a dairy cattle feed staple.",
     description: "Wheat Bran is the outer husk layer of the wheat kernel, removed during commercial flour milling. It is one of the most widely used feed ingredients across India, valued for its high dietary fibre (10–12%), B-vitamin complex, phosphorus, and mild laxative properties that maintain digestive health in dairy cattle and buffaloes.",
     tags: ["Fibre Rich", "Dairy Staple", "B-Vitamins", "Rumen Motility", "Flour By-product"],
     specifications: [
@@ -789,7 +789,7 @@ const products: ProductDefinition[] = [
     description: "Cottonseed DOC (De-Oiled Cake) is the residual meal obtained after solvent extraction of oil from cottonseed. With crude protein levels of 38–42%, it is an economical and highly valued protein source for ruminants. Its natural fibre content suits cattle and buffalo digestion, and modern processing controls gossypol levels for safe inclusion.",
     tags: ["High Protein", "Ruminant Grade", "Affordable", "Cottonseed Meal", "Cottonseed DOC"],
     specifications: [
-      { key: "Crude Protein", value: "38–42%", note: "Strong, cost-effective plant protein for dairy herds" },
+      { key: "Crude Protein", value: "38–42%", note: "Economical plant protein widely used in dairy herds" },
       { key: "Crude Fat", value: "≤1.5%", note: "Minimal residual fat prevents rancidity and off-flavors" },
       { key: "Crude Fibre", value: "12–16%", note: "Higher fibre profile well-suited for ruminant rumen biology" },
       { key: "Moisture", value: "≤10%", note: "Low moisture ensures long-term storage safety" },
@@ -825,7 +825,7 @@ const products: ProductDefinition[] = [
     category: "Other Products",
     order: 7,
     featured: false,
-    shortDescription: "Soybean seed coat — a highly digestible fibre source for ruminant diets.",
+    shortDescription: "Soybean seed coat providing a highly digestible fibre ingredient for ruminant diets.",
     description: "Soya Hulls are the outer seed coats of soybeans, removed during bean crushing. Despite their high fibre content (32–36%), soya hulls are remarkably digestible (over 90% NDF digestibility), making them an exceptional forage extender and energy source in dairy cattle diets. They can partially replace both roughage and starchy concentrates without causing rumen acidosis.",
     tags: ["Digestible Fibre", "Forage Extender", "Ruminant Grade", "Acidosis Prevention", "Soybean Hulls"],
     specifications: [
@@ -839,11 +839,11 @@ const products: ProductDefinition[] = [
     benefits: [
       { title: "Non-Starch High Energy", description: "Delivers grain-equivalent energy (75–80% TDN) entirely from digestible fibre, zero starch acidosis risk." },
       { title: "Super-Digestible NDF (>90%)", description: "Rumen microbes rapidly ferment soya hull fibre into propionic and acetic acids for milk production." },
-      { title: "Perfect Forage Extender", description: "Ideal substitute during green fodder shortages, maintaining high dry matter intake seamlessly." },
+      { title: "Practical Forage Extender", description: "Dependable substitute during green fodder shortages that helps maintain daily dry matter intake." },
       { title: "High Palatability", description: "Cattle and buffaloes consume soya hulls eagerly with virtually zero bunk rejection." },
     ],
     comparisonTable: [
-      { parameter: "Acidosis Risk", thisProduct: "Zero starch risk — delivers 75–80% TDN purely from digestible fibre", traditional: "Corn/grain energy increases subacute ruminal acidosis risk" },
+      { parameter: "Acidosis Risk", thisProduct: "Zero starch risk, delivering 75–80% TDN from digestible fibre", traditional: "Corn/grain energy increases subacute ruminal acidosis risk" },
       { parameter: "Fibre Digestibility", thisProduct: "Over 90% NDF digestibility with minimal unfermentable lignin", traditional: "Cereal straws have under 45% NDF digestibility" },
       { parameter: "Forage Replacement", thisProduct: "Safely replaces up to 30% of dietary roughage during droughts", traditional: "Poor quality roughage drastically depresses milk yield" },
       { parameter: "Bunk Acceptance", thisProduct: "Soft, clean flakes eaten cleanly without sorting", traditional: "Coarse roughage causes sorting and waste" },
@@ -851,7 +851,7 @@ const products: ProductDefinition[] = [
     appearance: "Light tan to light cream curved seed-coat flakes and meal",
     packaging: "50 kg PP woven bags or bulk loose truck dispatch",
     shelfLife: "6–12 months in dry storage",
-    storageInstructions: "Store in a dry, covered warehouse. Keep bags sealed — hulls can absorb ambient humidity.",
+    storageInstructions: "Store in a dry, covered warehouse. Keep bags sealed so hulls do not absorb ambient humidity.",
     seo: {
       metaTitle: "Soya Hulls Wholesale Supplier | Digestible Fibre Feed | Manav Canvassing",
       metaDescription: "Wholesale Soya Hulls (>90% digestible NDF, 75-80% TDN) for dairy cattle and buffaloes. High energy non-starch feed via Manav Canvassing APMC Vadodara.",
@@ -865,20 +865,20 @@ const products: ProductDefinition[] = [
     category: "Other Products",
     order: 8,
     featured: true,
-    shortDescription: "The gold standard of plant protein — solvent-extracted soybean meal for all livestock species.",
-    description: "Soya DOC (Soybean De-Oiled Cake / Soybean Meal) is the internationally recognized gold standard of plant protein in animal nutrition. With 46–48% crude protein and an ideal amino acid profile exceptionally rich in lysine, it serves as the benchmark against which all other protein meals are evaluated. Suitable for dairy cattle, poultry, swine, and aquafeed, it is properly toasted to deactivate anti-nutritional factors.",
-    tags: ["Gold Standard", "Highest Protein", "All Species", "High Lysine", "Featured", "Soybean Meal"],
+    shortDescription: "High-protein solvent-extracted soybean meal widely used across dairy, poultry, and mixed livestock rations.",
+    description: "Soya DOC (Soybean De-Oiled Cake / Soybean Meal) is a staple high-protein plant meal in commercial animal nutrition. With 46–48% crude protein and a balanced amino acid profile rich in lysine, it serves as a core protein base across dairy cattle, poultry, swine, and aquafeed rations, and is toasted to reduce anti-nutritional factors.",
+    tags: ["Core Protein", "Highest Protein", "All Species", "High Lysine", "Featured", "Soybean Meal"],
     specifications: [
       { key: "Crude Protein", value: "46–48%", note: "Industry benchmark vegetable protein with ideal amino acid balance" },
       { key: "Crude Fat", value: "≤1.5%", note: "Minimal residual fat ensures outstanding storage stability" },
       { key: "Crude Fibre", value: "5–7%", note: "Moderate fibre well-tolerated across all animal species" },
       { key: "Moisture", value: "≤12%", note: "Standard commercial moisture for safe long-distance transit" },
-      { key: "Urease Activity", value: "≤0.3 pH rise", note: "Properly toasted — all anti-nutritional trypsin inhibitors deactivated" },
+      { key: "Urease Activity", value: "≤0.3 pH rise", note: "Properly toasted so trypsin inhibitors are deactivated" },
       { key: "Lysine", value: "2.8–3.0%", note: "Richest plant source of the first-limiting amino acid" },
     ],
     applications: ["Poultry Broilers, Layers & Breeders", "High-Producing Dairy Cattle", "Commercial Aquafeed (Fish & Shrimp)", "Swine Nutrition", "Pet Food"],
     benefits: [
-      { title: "Gold Standard Amino Acid Profile", description: "Unmatched balance of essential amino acids, particularly lysine, threonine, and tryptophan." },
+      { title: "Strong Amino Acid Profile", description: "Well-balanced essential amino acids, particularly lysine, threonine, and tryptophan." },
       { title: "Properly Toasted for Safety", description: "Controlled steam toasting deactivates anti-nutritional trypsin inhibitors and urease enzymes." },
       { title: "Universal Species Suitability", description: "From day-old broiler chicks to 40-liter dairy cows and aquaculture, Soya DOC is fully proven." },
       { title: "Consistent High Digestibility", description: "Over 90% protein digestibility ensures maximum nutrient conversion into milk, meat, and eggs." },

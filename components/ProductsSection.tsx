@@ -95,7 +95,9 @@ export default function ProductsSection({
   return (
     <section
       id="products"
-      className="flex flex-col justify-center py-12 sm:py-16 bg-[#FAFAF9] border-b border-stone-200 overflow-hidden"
+      className={`h-auto flex flex-col justify-center bg-[#FAFAF9] border-b border-stone-200 overflow-hidden ${
+        limit ? "lg:max-h-screen py-8 sm:py-10" : "py-12 sm:py-14"
+      }`}
     >
       <div className="max-w-6xl mx-auto px-4 md:px-8 w-full">
         {/* Header Title */}
@@ -110,7 +112,7 @@ export default function ProductsSection({
             </h2>
           </div>
           <p className="text-stone-600 text-xs sm:text-sm max-w-md leading-relaxed">
-            Direct mill-gate sourcing across {normalised.length} certified livestock &amp; cattle-feed commodities and grain by-products with guaranteed lab specifications.
+            Direct brokerage across {normalised.length} livestock and cattle-feed commodities sourced from verified mills with lab-checked specifications.
           </p>
         </div>
 
@@ -173,7 +175,7 @@ export default function ProductsSection({
                 {/* Image Container */}
                 <Link
                   href={`/products/${product.id}`}
-                  className="h-56 sm:h-60 w-full overflow-hidden relative bg-gradient-to-b from-stone-50 to-stone-100/70 p-4 shrink-0 block"
+                  className="h-52 sm:h-52 w-full overflow-hidden relative bg-gradient-to-b from-stone-50 to-stone-100/70 p-4 shrink-0 block"
                 >
                   <Image
                     src={product.image}
@@ -256,7 +258,7 @@ export default function ProductsSection({
 
         {/* Explore All CTA for Homepage */}
         {showViewAll && (
-          <div className="mt-10 sm:mt-12 text-center">
+          <div className="mt-7 sm:mt-8 text-center">
             <Link
               href="/products"
               className="inline-flex items-center gap-2 bg-[#0B251B] text-white hover:bg-[#133E2E] text-sm font-semibold px-6 py-3 rounded-xl shadow-sm hover:shadow transition-all group"

@@ -156,7 +156,7 @@ export default defineType({
       type: "array",
       group: "content",
       description:
-        "Extended product description with headings, lists, bold text — shown on the detail page body",
+        "Extended product description with headings, lists, and bold text shown on the detail page body",
       of: [
         {
           type: "block",

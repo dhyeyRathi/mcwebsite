@@ -41,7 +41,7 @@ export default function Footer({ siteSettings }: FooterProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="bg-[#081E16] text-white pt-20 pb-10 border-t border-[#173B2C]"
+      className="bg-[#081E16] text-white pt-10 pb-10 border-t border-[#173B2C]"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-16 grid grid-cols-1 md:grid-cols-5 gap-10 mb-16">
         <div className="md:col-span-2">
@@ -63,8 +63,8 @@ export default function Footer({ siteSettings }: FooterProps) {
             </div>
           </Link>
           <p className="text-stone-400 text-sm leading-relaxed max-w-sm mb-6">
-            Connecting businesses across the livestock, dairy, and cattle-feed agricultural
-            commodity supply chain.
+            APMC Vadodara feed brokerage serving dairy farms, compound feed mills,
+            and wholesale buyers across India.
           </p>
           <div className="text-xs text-stone-400 space-y-1 bg-white/5 p-4 rounded-lg border border-white/10 max-w-sm">
             <p className="font-bold text-white flex items-center gap-1.5">
@@ -81,7 +81,7 @@ export default function Footer({ siteSettings }: FooterProps) {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col justify-start items-start">
           <h4 className="text-[#C8A96B] font-serif font-bold text-base uppercase tracking-wider mb-6">
             Navigation
           </h4>
@@ -123,7 +123,7 @@ export default function Footer({ siteSettings }: FooterProps) {
           </ul>
         </div>
 
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col justify-start items-start">
           <h4 className="text-[#C8A96B] font-serif font-bold text-base uppercase tracking-wider mb-6">
             Key Commodities
           </h4>
@@ -171,7 +171,7 @@ export default function Footer({ siteSettings }: FooterProps) {
           </ul>
         </div>
 
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col justify-start items-start">
           <h4 className="text-[#C8A96B] font-serif font-bold text-base uppercase tracking-wider mb-6">
             Direct Contacts
           </h4>

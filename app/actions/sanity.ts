@@ -179,6 +179,67 @@ const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   ],
 };
 
+// ─── Sanity CMS Copy Normalizer ──────────────────────────────
+
+const EM_DASH_COMMA_BEFORE_RE = /,\s*(?:\u2014|&mdash;)\s*/g;
+const EM_DASH_COMMA_AFTER_RE = /\s*(?:\u2014|&mdash;)\s*,/g;
+const EM_DASH_AFTER_PUNCT_RE = /([.!?])\s*(?:\u2014|&mdash;)\s*/g;
+const EM_DASH_GENERAL_RE = /\s*(?:\u2014|&mdash;)\s*/g;
+
+const SANITY_COPY_REPLACEMENTS: Array<[RegExp, string]> = [
+  [/made sourcing cattle feed ingredients effortless\.\s*Their brokerage network is unmatched,?\s*/gi, "made buying cattle feed ingredients straightforward. With their mill network, "],
+  [/bridges that gap perfectly,?\s*/gi, "helps us maintain steady supply with "],
+  [/The gold standard of plant protein,? solvent-extracted soybean meal for all livestock species\./g, "High-protein solvent-extracted soybean meal suited for all livestock rations."],
+  [/is the internationally recognized gold standard of plant protein in animal nutrition\./g, "is a widely trusted high-protein plant meal in commercial animal nutrition."],
+  [/Gold Standard Amino Acid Profile/g, "Balanced Amino Acid Profile"],
+  [/^Gold Standard$/g, "Core Protein"],
+  [/Unmatched balance of essential amino acids/g, "Well-balanced essential amino acids"],
+  [/delivers unmatched palatability/g, "offers high feed palatability"],
+  [/\bCost-[Ee]ffectiveness\b/g, "Ration Value"],
+  [/\bCost-[Ee]ffective\b/g, "Economical"],
+  [/\bcost-effective\b/g, "economical"],
+  [/\bseamlessly\b/gi, "smoothly"],
+  [/\bStreamlining\b/g, "Coordinating"],
+  [/\bstreamlining\b/g, "coordinating"],
+  [/\bspearheads\b/g, "leads"],
+];
+
+function cleanSanityText(text: string): string {
+  let out = text;
+
+  if (out.includes("\u2014") || out.includes("&mdash;")) {
+    out = out
+      .replace(EM_DASH_COMMA_BEFORE_RE, ", ")
+      .replace(EM_DASH_COMMA_AFTER_RE, ", ")
+      .replace(EM_DASH_AFTER_PUNCT_RE, "$1 ")
+      .replace(EM_DASH_GENERAL_RE, ", ")
+      .replace(/^\s*,\s*|\s*,\s*$/g, "");
+  }
+
+  for (const [pattern, replacement] of SANITY_COPY_REPLACEMENTS) {
+    out = out.replace(pattern, replacement);
+  }
+
+  return out;
+}
+
+function stripEmDashes<T>(value: T): T {
+  if (typeof value === "string") {
+    return cleanSanityText(value) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => stripEmDashes(item)) as T;
+  }
+  if (value !== null && typeof value === "object") {
+    const cleaned: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
+      cleaned[key] = stripEmDashes(val);
+    }
+    return cleaned as T;
+  }
+  return value;
+}
+
 // ─── Server Actions ──────────────────────────────────────────
 
 /**
@@ -193,7 +254,7 @@ export async function getProductsAction(): Promise<SanityProductItem[]> {
         { next: { revalidate: 60, tags: ["product"] } }
       );
       if (data && data.length > 0) {
-        return data;
+        return stripEmDashes(data);
       }
     } catch (err) {
       console.warn("Failed fetching products from Sanity action, falling back to static:", err);
@@ -234,7 +295,7 @@ export async function getFeaturedProductsAction(): Promise<SanityProductItem[]> 
         { next: { revalidate: 60, tags: ["product"] } }
       );
       if (data && data.length > 0) {
-        return data;
+        return stripEmDashes(data);
       }
     } catch (err) {
       console.warn("Failed fetching featured products from Sanity action:", err);
@@ -258,7 +319,7 @@ export async function getProductBySlugAction(
         { slug },
         { next: { revalidate: 60, tags: ["product"] } }
       );
-      if (product) return product;
+      if (product) return stripEmDashes(product);
     } catch (err) {
       console.warn(`Failed fetching product "${slug}" from Sanity action:`, err);
     }
@@ -311,12 +372,14 @@ export async function getTestimonialsAction(): Promise<Testimonial[]> {
       );
 
       if (data && data.length > 0) {
-        return data.map((t) => ({
-          id: t._id,
-          name: t.name,
-          role: t.company ? `${t.role}, ${t.company}` : t.role,
-          quote: t.quote,
-        }));
+        return stripEmDashes(
+          data.map((t) => ({
+            id: t._id,
+            name: t.name,
+            role: t.company ? `${t.role}, ${t.company}` : t.role,
+            quote: t.quote,
+          }))
+        );
       }
     } catch (err) {
       console.warn("Failed fetching testimonials from Sanity action:", err);
@@ -360,7 +423,7 @@ export async function getSiteSettingsAction(): Promise<SiteSettingsData> {
           };
         });
 
-        return {
+        return stripEmDashes({
           companyName: settings.companyName || DEFAULT_SITE_SETTINGS.companyName,
           tagline: settings.tagline || DEFAULT_SITE_SETTINGS.tagline,
           email: settings.email || DEFAULT_SITE_SETTINGS.email,
@@ -370,7 +433,7 @@ export async function getSiteSettingsAction(): Promise<SiteSettingsData> {
           contacts: contactsList,
           brokers: contactsList,
           defaultSeo: settings.defaultSeo,
-        };
+        });
       }
     } catch (err) {
       console.warn("Failed fetching site settings from Sanity action:", err);
@@ -411,7 +474,7 @@ export async function getPageMetadataAction(
         { next: { revalidate: 60, tags: ["metadata", "pageMetadata", "settings"] } }
       );
       if (data) {
-        return data.seo ? data.seo : data;
+        return stripEmDashes(data.seo ? data.seo : data);
       }
     } catch (err) {
       console.warn(`Failed fetching page metadata for "${slug}":`, err);
@@ -431,7 +494,7 @@ export async function getAllPageMetadataAction(): Promise<PageMetadataDoc[]> {
         {},
         { next: { revalidate: 60, tags: ["metadata", "pageMetadata", "settings"] } }
       );
-      if (data) return data;
+      if (data) return stripEmDashes(data);
     } catch (err) {
       console.warn("Failed fetching all page metadata:", err);
     }
@@ -444,8 +507,8 @@ const fallbackTeamMembers: TeamMember[] = [
     _id: "team-jay-maheshwari",
     name: "Jay Maheshwari",
     role: "Founder & Chief Broker",
-    bio: "With over 30 years in agricultural commodity markets, Jay spearheads bulk sourcing contracts, APMC mandi connections, and client brokerage for feed millers across India.",
-    specialties: ["APMC Trading", "DDGS & DOC Sourcing", "Strategic Procurement"],
+    bio: "Over 15 years in agricultural commodity markets, handling bulk feed contracts, APMC mandi connections, and direct buyer brokerage across India.",
+    specialties: ["APMC Trading", "DDGS & DOC Sourcing", "Bulk Contracts"],
     phone: "+91 96421 74768",
     email: "manavcanvassers@gmail.com",
     imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80",
@@ -454,9 +517,9 @@ const fallbackTeamMembers: TeamMember[] = [
   {
     _id: "team-alpesh-maheshwari",
     name: "Alpesh Maheshwari",
-    role: "Head of Logistics & Supply Chain",
-    bio: "Oversees end-to-end dispatch operations, multi-point railway and truck freight logistics, and mill-gate delivery schedules to ensure guaranteed on-time arrivals.",
-    specialties: ["Freight Operations", "Supply Chain Management", "Dispatch Scheduling"],
+    role: "Head of Logistics & Supply",
+    bio: "Manages daily dispatch schedules, truck and rail freight coordination, and mill-gate delivery follow-ups so orders arrive on schedule.",
+    specialties: ["Freight Operations", "Supply Scheduling", "Dispatch Tracking"],
     phone: "+91 98253 75833",
     email: "manavcanvassers@gmail.com",
     imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80",
@@ -465,9 +528,9 @@ const fallbackTeamMembers: TeamMember[] = [
   {
     _id: "team-rameshwar-patel",
     name: "Rameshwar Patel",
-    role: "Quality Assurance & Mill Relations",
-    bio: "Ensures all incoming and dispatched lots of Maize DDGS, Rice DDGS, and oil cakes meet moisture, protein, and aflatoxin standards required by feed mill formulations.",
-    specialties: ["Feed Quality Testing", "Laboratory Analysis", "Mill Partnerships"],
+    role: "Quality Control & Mill Relations",
+    bio: "Checks incoming and dispatched lots of Maize DDGS, Rice DDGS, and oil cakes against moisture, protein, and aflatoxin specs required by feed plants.",
+    specialties: ["Feed Quality Testing", "Lab Spec Review", "Mill Partnerships"],
     phone: "+91 94260 03460",
     email: "manavcanvassers@gmail.com",
     imageUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&auto=format&fit=crop&q=80",
@@ -476,9 +539,9 @@ const fallbackTeamMembers: TeamMember[] = [
   {
     _id: "team-pooja-shah",
     name: "Pooja Shah",
-    role: "Market Intelligence & Commodity Analyst",
-    bio: "Monitors daily mandi price indexes, monsoon crop arrival patterns, and global agro commodity shifts to help buyers lock in the most favorable purchase windows.",
-    specialties: ["Price Trend Forecasting", "Commodity Intelligence", "Contract Advisory"],
+    role: "Market Desk & Crop Tracking",
+    bio: "Tracks daily mandi prices, seasonal crop arrival trends, and regional grain shifts so buyers can plan purchasing windows well.",
+    specialties: ["Rate Tracking", "Crop Trend Analysis", "Contract Support"],
     phone: "+91 90881 11940",
     email: "manavcanvassers@gmail.com",
     imageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80",
@@ -504,7 +567,7 @@ export async function getTeamMembersAction(): Promise<TeamMember[]> {
         }
       );
       if (Array.isArray(data) && data.length > 0) {
-        return data;
+        return stripEmDashes(data);
       }
     } catch (err) {
       console.warn("Sanity getTeamMembersAction error, falling back:", err);

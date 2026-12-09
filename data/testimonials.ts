@@ -9,35 +9,35 @@ export const testimonials: Testimonial[] = [
   {
     id: "rahul-mehta",
     quote:
-      "Manav Canvassing made sourcing cattle feed ingredients effortless. Their brokerage network is unmatched — we get the best prices without the hassle of dealing with multiple suppliers.",
+      "Manav Canvassing made buying cattle feed ingredients much easier for us. With their mill network, we get fair market rates without coordinating with ten different suppliers.",
     name: "Rahul Mehta",
     role: "Director, Mehta Agro Exports",
   },
   {
     id: "ankit-shah",
     quote:
-      "As a feed mill operator, finding reliable raw material suppliers was our biggest challenge. Manav Canvassing bridges that gap perfectly — consistent quality, transparent pricing.",
+      "Running a feed mill means dependable raw material supply comes first. Manav Canvassing delivers consistent lots with straightforward pricing and zero surprises.",
     name: "Ankit Shah",
     role: "Operations Head, Global Feed Solutions",
   },
   {
     id: "priya-patel",
     quote:
-      "Their deep understanding of the cattle feed market and their ability to negotiate competitive deals has saved us both time and money. A truly dependable B2B partner.",
+      "They understand the cattle feed market well and negotiate solid deals directly with processors. Sourcing through them has saved our team hours of follow-up.",
     name: "Priya Patel",
     role: "Procurement Manager, Patel Organics",
   },
   {
     id: "sanjay-verma",
     quote:
-      "We have been working with Manav Canvassing for over five years. Their prompt communication and vast network of trusted suppliers give us immense confidence in our supply chain.",
+      "We have been booking lots with Manav Canvassing for over five years. Prompt updates and reliable mill suppliers keep our dairy feed schedule on track.",
     name: "Sanjay Verma",
     role: "Founder, Verma Dairy Feeds",
   },
   {
     id: "neha-singh",
     quote:
-      "Professional, efficient, and always looking out for their clients' best interests. Their market insights on grain pricing have been invaluable for our seasonal purchasing strategy.",
+      "Straightforward, responsive, and dependable on dispatches. Their daily inputs on grain rates have helped us plan our seasonal buying much better.",
     name: "Neha Singh",
     role: "Head of Sourcing, Singh & Sons Agro",
   },

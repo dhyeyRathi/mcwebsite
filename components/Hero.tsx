@@ -102,8 +102,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="text-white/85 text-xs sm:text-sm max-w-xl mx-auto mb-7 leading-relaxed drop-shadow-sm"
         >
-          Connecting suppliers, traders, dairy businesses, feed manufacturers,
-          distributors, and commercial buyers across the cattle-feed supply chain.
+          Serving dairy farms, feed mills, suppliers, and wholesale buyers across India&apos;s cattle-feed market.
         </motion.p>
 
         <motion.div

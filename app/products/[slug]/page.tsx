@@ -74,13 +74,13 @@ export default async function ProductDetailPage({ params }: Props) {
     .slice(0, 4);
 
   return (
-    <div className="w-full font-sans antialiased selection:bg-secondary-container selection:text-on-secondary-container bg-background min-h-screen flex flex-col">
+    <div className="w-full font-sans antialiased selection:bg-secondary-container selection:text-on-secondary-container bg-[#FAFAF9] min-h-screen flex flex-col">
       <JsonLd data={productSchema} />
       <JsonLd data={breadcrumbSchema} />
 
       <Header siteSettings={siteSettings} />
 
-      <main id="main-content" className="flex-grow pt-20 sm:pt-24 pb-16">
+      <main id="main-content" className="flex-grow pt-20 pb-16">
         {/* ─── Breadcrumb Navigation ─────────────────────────────── */}
         <div className="max-w-6xl mx-auto px-4 md:px-8 mb-6">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-stone-500">
@@ -243,7 +243,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 The Nutritional Specifications of {product.title}
               </h2>
               <p className="text-stone-600 text-sm mb-6 leading-relaxed">
-                Standard quality parameters brokered by Manav Canvassing. Custom laboratory specifications, protein guarantees, and moisture limits are available upon request for specific feed formulations.
+                Typical quality parameters brokered by Manav Canvassing. Lot-wise lab reports, target protein levels, and moisture limits are shared ahead of dispatch based on mill availability.
               </p>
 
               <div className="sm:hidden flex items-center justify-end gap-1 text-[11px] text-stone-400 mb-2 font-medium">
@@ -355,7 +355,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 Comparing {product.title} With Traditional Sources
               </h2>
               <p className="text-stone-600 text-sm mb-6 leading-relaxed">
-                See how {product.title} delivers superior cost-efficiency, absorption, and overall herd performance compared to traditional feedstuffs.
+                How {product.title} stacks up against conventional feedstuffs on nutrient value, cost, and day-to-day ration results.
               </p>
 
               <div className="sm:hidden flex items-center justify-end gap-1 text-[11px] text-stone-400 mb-2 font-medium">
@@ -420,7 +420,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 Applications & Feed Segments
               </h3>
               <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-4">
-                Widely incorporated across diverse livestock, poultry, and aquaculture nutrition programs:
+                Commonly formulated into commercial feed and farm rations for:
               </p>
               {product.applications && product.applications.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
@@ -559,7 +559,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 Need Live Quotes For {product.title}?
               </h2>
               <p className="text-stone-300 text-xs sm:text-sm leading-relaxed mb-6">
-                Our brokerage desk in APMC Market, Vadodara provides daily spot rates, mill-gate dispatches, and multi-point truck freight scheduling across India.
+                Our APMC Market desk in Vadodara shares daily spot rates, plant loading updates, and pan-India truck dispatch coordination.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a

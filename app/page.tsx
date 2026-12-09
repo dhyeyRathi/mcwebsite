@@ -17,27 +17,27 @@ const homeFaqs = [
   {
     question: "What does Manav Canvassing do?",
     answer:
-      "Manav Canvassing is a Vadodara-based livestock-feed broker and sourcing partner connecting buyers and suppliers across the agricultural feed market throughout India.",
+      "Manav Canvassing is a Vadodara-based livestock feed broker connecting buyers and mills across India's agricultural feed market.",
   },
   {
     question: "What cattle feed products do you deal in?",
     answer:
-      "We deal in a wide range of cattle-feed ingredients and agricultural commodities including Maize DDGS, Maize DOC, Maize Fibre, Enrich Fibre (CSL), Maize Chuni, Corn Grit, Maize Oil Cake, Rice DDGS, Rice Oil Polish, De-Oiled Rice Bran, Rice Broken, Wheat Bran, GN DOC, Rapeseed DOC, Pellet Feed, Cottonseed DOC, Soya Hulls, and Soya DOC.",
+      "We deal in 21 cattle and livestock feed ingredients including Maize DDGS, Maize DOC, Maize Fibre, Enrich Fibre (CSL), Maize Chuni, Corn Grit, Maize Oil Cake, Rice DDGS, Rice Oil Polish, De-Oiled Rice Bran, Rice Broken, Wheat Bran, GN DOC, Rapeseed DOC, Pellet Feed, Cottonseed DOC, Soya Hulls, and Soya DOC.",
   },
   {
     question: "Do you manufacture your own cattle feed?",
     answer:
-      "Manav Canvassing operates primarily as a specialized livestock-feed broker and sourcing intermediary. We connect commercial buyers with verified producers, millers, and processing plants across India.",
+      "We work as a cattle and livestock feed broker and sourcing partner, connecting buyers directly with verified mills, distillers, and extraction plants across India.",
   },
   {
     question: "Who can partner with or buy from Manav Canvassing?",
     answer:
-      "Dairy businesses, commercial livestock farms, cattle-feed manufacturing mills, traders, distributors, wholesalers, and institutional buyers can contact us for their bulk sourcing requirements.",
+      "Dairy farms, livestock operators, cattle feed factories, traders, distributors, wholesalers, and bulk commercial buyers can reach out for sourcing quotes.",
   },
   {
     question: "Do you handle bulk and commercial feed requirements?",
     answer:
-      "Yes, we specialize in B2B bulk commodity contracts with coordinated mill-gate dispatch and multi-point truck or rail freight logistics.",
+      "Yes, we book bulk truckloads and monthly plant supplies with direct mill-gate loading across India.",
   },
   {
     question: "Where is Manav Canvassing located?",

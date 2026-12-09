@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export default function CompanySection() {
   return (
-    <section id="company" className="flex flex-col justify-center py-12 sm:py-16 lg:py-16 bg-white border-b border-stone-200/80 overflow-hidden">
+    <section id="company" className="h-auto lg:max-h-screen flex flex-col justify-center py-12 sm:py-14 bg-white border-b border-stone-200/80 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-12 w-full my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column - Content */}
@@ -23,26 +23,25 @@ export default function CompanySection() {
             </div>
 
             <h2 className="text-[#0B251B] font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-bold leading-[1.2] mb-3.5">
-              Connecting Quality Feed With the Right Businesses.
+              Putting the Right Feed With the Right Business.
             </h2>
 
             <p className="text-stone-700 text-xs sm:text-sm md:text-base leading-relaxed mb-4">
-              Manav Canvassing is a Vadodara-based cattle-feed broker and
-              sourcing partner serving businesses across the agricultural feed
-              market. We connect buyers and suppliers of cattle-feed ingredients
-              and agricultural commodities, helping businesses find suitable
-              products according to their requirements.
+              Based at APMC Market in Vadodara, Manav Canvassing works closely with
+              livestock feed buyers and processing mills across India. We help
+              dairy farms, feed manufacturers, and wholesale traders source the
+              exact grain co-products and oil meals their rations call for.
             </p>
 
             <div className="bg-[#F8F9FA] border-l-4 border-[#735B25] p-3.5 sm:p-4 rounded-r-md mb-5">
               <p className="text-[#0B251B] font-medium text-xs sm:text-sm leading-relaxed">
-                &ldquo;Our role is simple:{" "}
+                &ldquo;Our job is straightforward:{" "}
                 <strong className="text-[#0B251B] font-bold">
-                  connect the right product with the right business.
+                  connect the right feed lot with the right buyer.
                 </strong>{" "}
-                Built around market relationships, reliable sourcing, and
-                customer-focused service, we aim to make cattle-feed procurement
-                more convenient, dependable, and efficient.&rdquo;
+                With direct mill contacts, clear daily pricing, and consistent
+                follow-through, we take the guesswork out of cattle-feed
+                procurement.&rdquo;
               </p>
             </div>
 
@@ -58,7 +57,7 @@ export default function CompanySection() {
                 </span>
                 <p className="text-stone-900 font-bold text-xs sm:text-sm">Direct Brokerage</p>
                 <p className="text-stone-600 text-[11px] sm:text-xs mt-0.5 leading-snug">
-                  Connecting buyers & suppliers directly
+                  Dealing directly with mills and buyers
                 </p>
               </div>
 
@@ -70,9 +69,9 @@ export default function CompanySection() {
                 >
                   verified
                 </span>
-                <p className="text-stone-900 font-bold text-xs sm:text-sm">Quality Assurance</p>
+                <p className="text-stone-900 font-bold text-xs sm:text-sm">Quality Checks</p>
                 <p className="text-stone-600 text-[11px] sm:text-xs mt-0.5 leading-snug">
-                  Protein, moisture, & quality aligned
+                  Verified protein, moisture &amp; oil specs
                 </p>
               </div>
 
@@ -84,9 +83,9 @@ export default function CompanySection() {
                 >
                   local_shipping
                 </span>
-                <p className="text-stone-900 font-bold text-xs sm:text-sm">Logistics Sync</p>
+                <p className="text-stone-900 font-bold text-xs sm:text-sm">Dispatch Coordination</p>
                 <p className="text-stone-600 text-[11px] sm:text-xs mt-0.5 leading-snug">
-                  Coordinated dispatch from mills
+                  Scheduled loading from origin mills
                 </p>
               </div>
             </div>

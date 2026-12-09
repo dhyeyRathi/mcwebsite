@@ -17,10 +17,10 @@ export default async function NotFound() {
   const siteSettings = await getSiteSettingsAction();
 
   return (
-    <div className="w-full font-sans antialiased bg-background min-h-screen flex flex-col justify-between">
+    <div className="w-full font-sans antialiased bg-[#FAFAF9] min-h-screen flex flex-col justify-between">
       <Header siteSettings={siteSettings} />
 
-      <main id="main-content" className="flex-grow flex items-center justify-center pt-28 pb-16 px-4">
+      <main id="main-content" className="flex-grow flex items-center justify-center pt-20 pb-16 px-4">
         <div className="max-w-xl mx-auto text-center bg-white p-8 sm:p-12 rounded-2xl border border-stone-200/90 shadow-sm">
           <span className="material-symbols-outlined text-6xl text-[#735B25] mb-4 block" aria-hidden="true">
             travel_explore
